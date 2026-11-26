@@ -100,18 +100,13 @@ const slides = [
 export default function HeroSlider() {
   const [idx, setIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
-
-  const activeVideo = idx % 2;
-  const videos = ["/videos/217642.mp4", "/videos/231792.mp4"];
 
   const go = (n: number) => {
     setIdx((i) => (i + n + slides.length) % slides.length);
   };
 
-  // Fallback auto-slide — real timing is driven by video onEnded; this is a
-  // safety net in case a video never fires ended (failed load, etc.)
+  // Rotate the text slides independently of the looping background video.
   useEffect(() => {
     intervalRef.current = setInterval(() => {
       if (isPlaying) go(1);
@@ -122,33 +117,7 @@ export default function HeroSlider() {
     };
   }, [isPlaying, idx]);
 
-  // Play only the active video, pause the other (replaces autoPlay)
-  useEffect(() => {
-    videoRefs.current.forEach((video, i) => {
-      if (!video) return;
-      if (i === activeVideo) {
-        video.play().catch((err) => {
-          console.warn("Video autoplay prevented:", err);
-        });
-      } else {
-        video.pause();
-      }
-    });
-  }, [activeVideo]);
-
-  // Retry play once the video is ready — play() can reject early when
-  // preload="metadata" hasn't finished, and without this the slide would
-  // show an empty background instead of the video.
-  const handleVideoReady = (i: number) => {
-    const video = videoRefs.current[i];
-    if (video && i === activeVideo) {
-      video.play().catch((err) => {
-        console.warn("Video autoplay prevented:", err);
-      });
-    }
-  };
-
-  // Play / Pause on hover
+  // Pause text rotation on hover
   const handleMouseEnter = () => setIsPlaying(false);
   const handleMouseLeave = () => setIsPlaying(true);
 
@@ -159,28 +128,17 @@ export default function HeroSlider() {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Videos — stacked, crossfade. Advance to the next slide when the active video ends */}
-      {videos.map((src, i) => (
-        <video
-          key={src}
-          ref={(el) => {
-            videoRefs.current[i] = el;
-          }}
-          muted
-          playsInline
-          preload={i === 0 ? "auto" : "metadata"}
-          poster={i === 0 ? "/images/hero_banner.png" : undefined}
-          onEnded={() => {
-            if (i === activeVideo && isPlaying) go(1);
-          }}
-          onLoadedData={() => handleVideoReady(i)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
-            i === activeVideo ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <source src={src} type="video/mp4" />
-        </video>
-      ))}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster="/images/hero_banner.png"
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        <source src="/videos/video_top.mp4" type="video/mp4" />
+      </video>
 
       {/* Scrim */}
       <div className="hero-scrim full pointer-events-none" />
