@@ -1,7 +1,5 @@
+import CustomerProductGallery from "@/components/product/CustomerProductGallery";
 import type { Metadata } from "next";
-import { getProductRepository } from "@/lib/products";
-import ProductCard from "@/components/product/ProductCard";
-import Reveal from "@/components/Reveal";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
@@ -36,9 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ProductsPage() {
-  const repo = getProductRepository();
-  const products = await repo.list();
+export default function ProductsPage() {
 
   return (
     <main>
@@ -62,13 +58,7 @@ export default async function ProductsPage() {
 
       <section className="bg-offwhite py-16">
         <div className="container-x">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {products.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 40}>
-                <ProductCard product={p} />
-              </Reveal>
-            ))}
-          </div>
+          <CustomerProductGallery />
         </div>
       </section>
     </main>
