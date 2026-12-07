@@ -39,8 +39,8 @@ export default function AboutSection() {
                 bao bì toàn diện, cung ứng giải pháp đóng gói chuyên biệt cho đa lĩnh vực.
               </p>
               <p className="mb-4 text-grayline-600">
-                Quy mô xưởng 5.000m² đạt chuẩn ISO 9001:2015, kết hợp đội ngũ kỹ sư
-                dày dạn kinh nghiệm và dây chuyền nhập khẩu hiện đại nhất.
+                Nhà máy đạt tiêu chuẩn ISO 9001:2015, với đội ngũ kỹ sư
+                giàu kinh nghiệm và dây chuyền sản xuất nhập khẩu.
               </p>
               <div className="my-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FeaturePill icon={<CheckCircle2 size={18} />}>Giá Xưởng – Không Trung Gian</FeaturePill>

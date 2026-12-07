@@ -29,12 +29,12 @@ import PartnersMarquee from "@/components/home/PartnersMarquee";
 export const metadata: Metadata = {
   title: `Năng Lực Sản Xuất | ${site.name}`,
   description:
-    "Khám phá năng lực sản xuất vượt trội của Minh Tín Plastics – nhà máy 5.000m² đạt chuẩn ISO 9001:2015, máy móc nhập khẩu Đức & Nhật Bản, đội ngũ 10+ năm kinh nghiệm.",
+    "Khám phá năng lực sản xuất của Minh Tín Plastics: nhà máy đạt tiêu chuẩn ISO 9001:2015, thiết bị nhập khẩu và đội ngũ kỹ sư có hơn 10 năm kinh nghiệm.",
   alternates: { canonical: `${site.url}/nang-luc` },
   openGraph: {
     title: `Năng Lực Sản Xuất | ${site.name}`,
     description:
-      "Khám phá năng lực sản xuất vượt trội của Minh Tín Plastics – nhà máy 5.000m² đạt chuẩn ISO 9001:2015.",
+      "Khám phá năng lực sản xuất bao bì của Minh Tín Plastics tại nhà máy đạt tiêu chuẩn ISO 9001:2015.",
     url: `${site.url}/nang-luc`,
     type: "website",
     locale: "vi_VN",
@@ -51,7 +51,7 @@ const strengths = [
   {
     icon: <Cog size={22} />,
     title: "Máy Móc Tân Tiến Nhập Khẩu",
-    desc: "Dây chuyền sản xuất hiện đại từ Đức và Nhật Bản, công suất hàng triệu đơn vị mỗi tháng.",
+    desc: "Dây chuyền sản xuất hiện đại có công suất hàng triệu đơn vị mỗi tháng.",
   },
   {
     icon: <Paintbrush size={22} />,
@@ -120,8 +120,8 @@ export default function NangLucPage() {
               <span className="text-orange-400">Minh Tín Plastics</span>
             </h1>
             <p className="mb-9 max-w-2xl text-[1.08rem] leading-[1.75] text-white/65">
-              Nhà máy 5.000m² đạt chuẩn ISO 9001:2015 – trang thiết bị nhập khẩu từ Đức & Nhật Bản –
-              đội ngũ kỹ sư dày dạn 10+ năm kinh nghiệm. Chúng tôi là đối tác sản xuất bao bì B2B
+              Nhà máy đạt tiêu chuẩn ISO 9001:2015, sử dụng trang thiết bị nhập khẩu và có đội ngũ kỹ sư
+              với hơn 10 năm kinh nghiệm. Chúng tôi là đối tác sản xuất bao bì B2B
               hàng đầu tại Việt Nam.
             </p>
             <div className="flex flex-wrap gap-4">
@@ -179,8 +179,8 @@ export default function NangLucPage() {
                   bao bì toàn diện, cung ứng giải pháp đóng gói chuyên biệt cho đa lĩnh vực.
                 </p>
                 <p className="mb-8 text-grayline-600">
-                  Quy mô xưởng 5.000m² đạt chuẩn ISO 9001:2015, kết hợp đội ngũ kỹ sư
-                  dày dạn kinh nghiệm và dây chuyền nhập khẩu hiện đại nhất.
+                  Nhà máy đạt tiêu chuẩn ISO 9001:2015, với đội ngũ kỹ sư
+                  giàu kinh nghiệm và dây chuyền sản xuất nhập khẩu.
                 </p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mb-8">
                   {[

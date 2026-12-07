@@ -8,7 +8,7 @@ export const news: NewsArticle[] = [
   {
     slug: "nang-cap-10-day-chuyen-be-dap-2026",
     title:
-      "Minh Tín Plastics tự hào nâng cấp 10 dây chuyền bế dập Carton hiện đại từ Đức",
+      "Minh Tín Plastics nâng cấp dây chuyền bế dập carton",
     publishedAt: "2026-11-25",
     displayDate: "25/11/2026",
     tag: "Vận Hành",
@@ -17,14 +17,13 @@ export const news: NewsArticle[] = [
       alt: "Dây chuyền bế dập carton hiện đại",
     },
     excerpt:
-      "Đầu tư 10 dàn máy bế dập tự động nhập khẩu nguyên chiếc từ Đức, nâng công suất xưởng lên gấp 3 lần và rút ngắn thời gian giao hàng cho khách B2B.",
+      "Minh Tín Plastics cải tiến công đoạn bế dập carton để phục vụ tốt hơn các đơn hàng bao bì của khách hàng doanh nghiệp.",
     bodyHtml: `
-      <p>Sau hơn 6 tháng chuẩn bị, Minh Tín Plastics chính thức đưa vào vận hành <strong>10 dàn máy bế dập tự động liên hợp</strong> nhập khẩu nguyên chiếc từ Đức. Đây là bước nhảy lớn về năng lực sản xuất của xưởng, đặc biệt cho các dòng thùng carton chịu lực 5-7 lớp xuất khẩu.</p>
+      <p>Sau hơn 6 tháng chuẩn bị, Minh Tín Plastics đưa dây chuyền bế dập carton đã nâng cấp vào vận hành để sản xuất thùng carton chịu lực 5–7 lớp cho đơn hàng xuất khẩu.</p>
       <p>Hệ thống mới sử dụng cảm biến laser kiểm soát vị trí bế chính xác đến 0.1mm, loại bỏ sai số khi gia công thùng carton kích thước lớn — một vấn đề thường gặp với dây chuyền cũ.</p>
       <h3>Tác động đến khách hàng B2B</h3>
       <ul>
-        <li>Công suất tăng 3 lần — nhận được đơn hàng lớn (1.000.000+ thùng/tháng).</li>
-        <li>Rút ngắn thời gian giao hàng từ 15 ngày xuống 7-10 ngày.</li>
+        <li>Hỗ trợ gia công thùng carton kích thước lớn.</li>
         <li>Đáp ứng được tiêu chuẩn ISTA 2A cho hàng xuất khẩu thị trường Mỹ, EU.</li>
       </ul>
       <p>Khách hàng quan tâm có thể liên hệ bộ phận B2B qua hotline để được khảo sát và báo giá miễn phí.</p>
@@ -32,9 +31,9 @@ export const news: NewsArticle[] = [
     author: { name: "Phòng Truyền Thông MTP", role: "Editor" },
     listingOrder: 1,
     seo: {
-      title: "MTP nâng cấp 10 dây chuyền bế dập từ Đức",
+      title: "MTP nâng cấp dây chuyền bế dập carton",
       description:
-        "Minh Tín Plastics vận hành 10 dàn máy bế dập carton tự động nhập từ Đức — tăng công suất 3 lần, rút ngắn thời gian giao hàng B2B.",
+        "Minh Tín Plastics cải tiến công đoạn bế dập carton để phục vụ tốt hơn các đơn hàng bao bì của khách hàng doanh nghiệp.",
     },
   },
   {
@@ -81,24 +80,22 @@ export const news: NewsArticle[] = [
       alt: "Nhà máy MTP đạt chuẩn xanh",
     },
     excerpt:
-      "MTP được trao chứng nhận Green Manufacturing 2026 nhờ hệ thống xử lý nước thải kín và sử dụng 100% hạt nhựa tái chế cho dòng sản phẩm Eco.",
+      "Chứng nhận Green Manufacturing 2026 ghi nhận việc Minh Tín Plastics sử dụng hạt nhựa tái chế cho dòng Eco và triển khai chương trình thu hồi bao bì sau sử dụng.",
     bodyHtml: `
       <p>Tháng 9 vừa qua, Minh Tín Plastics chính thức được trao chứng nhận <strong>Green Manufacturing 2026</strong> bởi Hiệp hội Bao bì Việt Nam.</p>
       <p>Chứng nhận ghi nhận các nỗ lực:</p>
       <ul>
-        <li>Hệ thống xử lý nước thải khép kín, tái sử dụng 90% lượng nước trong quy trình sản xuất.</li>
-        <li>Sử dụng 100% hạt nhựa tái chế cho dòng sản phẩm Eco.</li>
-        <li>Lắp đặt 1.200m² pin năng lượng mặt trời trên mái nhà xưởng.</li>
+        <li>Sử dụng hạt nhựa tái chế cho dòng sản phẩm Eco.</li>
         <li>Chương trình thu hồi và tái chế bao bì sau sử dụng cho khách hàng B2B lớn.</li>
       </ul>
-      <p>Đây là bước đệm quan trọng để MTP đáp ứng các tiêu chuẩn ESG ngày càng khắt khe của thị trường EU.</p>
+      <p>Chứng nhận này giúp Minh Tín Plastics từng bước đáp ứng các yêu cầu về môi trường của thị trường EU.</p>
     `,
     author: { name: "Phòng Truyền Thông MTP" },
     listingOrder: 3,
     seo: {
       title: "MTP đạt chứng nhận Green Manufacturing 2026",
       description:
-        "Minh Tín Plastics được trao chứng nhận Green Manufacturing 2026 — xử lý nước thải khép kín, 100% hạt nhựa tái chế dòng Eco.",
+        "Chứng nhận Green Manufacturing 2026 ghi nhận việc Minh Tín Plastics sử dụng hạt nhựa tái chế cho dòng Eco và triển khai chương trình thu hồi bao bì sau sử dụng.",
     },
   },
 ];
