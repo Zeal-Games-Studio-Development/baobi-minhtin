@@ -5,13 +5,12 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Circle, Package, Factory, Cog, ListChecks, Headset } from "lucide-react";
 import { MaskedWords, type MaskedSegment } from "@/components/home/MaskedWords";
 
-function buildTitleSegments(titleBefore: string, titleAccent: string, titleAfter?: string): MaskedSegment[] {
+function buildTitleSegments(titleBefore: string, titleAccent: string): MaskedSegment[] {
   const segs: MaskedSegment[] = [];
   const parts: MaskedSegment[] = [
     { text: titleBefore },
     { text: titleAccent, isAccent: true },
   ];
-  if (titleAfter) parts.push({ text: titleAfter });
 
   for (const part of parts) {
     for (const token of part.text.split(/(\n)/)) {
@@ -31,68 +30,46 @@ function buildTitleSegments(titleBefore: string, titleAccent: string, titleAfter
 
 const slides = [
   {
-    tag: "Giải Pháp Hàng Đầu",
-    titleBefore: "Hệ Sinh Thái\nBao Bì ",
-    titleAccent: "Toàn Diện",
+    tag: "Sản Phẩm Trọng Tâm",
+    titleBefore: "Màng LLDPE\n",
+    titleAccent: "Thổi 3 Lớp ABC",
     description:
-      "Từ màng PE, thùng carton cao cấp đến túi giấy và hộp ship COD – mọi giải pháp đóng gói dưới một mái nhà.",
-    image: "/images/banner_products_1774519631131.png",
-    alt: "Sản Phẩm Bao Bì",
-    badgeNumber: "500+",
-    badgeLabel: "Khách Hàng B2B",
+      "Màng dạng cuộn, trong suốt, không in, dùng làm lớp hàn dán hoặc lớp cấu thành khi gia công bao bì mềm.",
+    badgeNumber: "1.800 mm",
+    badgeLabel: "Khổ Màng Tối Đa",
     cta1: { href: "#products", label: "Khám Phá Sản Phẩm", icon: <Package size={16} /> },
     cta2: { href: "/lien-he", label: "Nhận Báo Giá" },
   },
   {
-    tag: "Nhà Máy Đạt Chuẩn",
-    titleBefore: "Quy Mô ",
-    titleAccent: "Chuyên Nghiệp",
-    titleAfter: "\nVượt Trội",
+    tag: "Nhà Máy Minh Tín",
+    titleBefore: "Sản Xuất ",
+    titleAccent: "Theo Quy Cách",
     description:
-      "Nhà máy rộng 5.000m² đạt tiêu chuẩn ISO 9001:2015, sẵn sàng đáp ứng mọi đơn hàng lớn với tiến độ cam kết.",
-    image: "/images/banner_factory_outside_1774519666223.png",
-    alt: "Nhà Máy",
-    badgeNumber: "5000",
-    badgeLabel: "m² Diện Tích",
+      "Khổ, độ dày và chỉ tiêu kiểm tra của màng được thống nhất theo từng mã hàng.",
     cta1: { href: "/nang-luc", label: "Tìm Hiểu Năng Lực", icon: <Factory size={16} /> },
   },
   {
     tag: "Công Nghệ Tân Tiến",
-    titleBefore: "Trang Thiết Bị ",
-    titleAccent: "Hiện Đại",
-    titleAfter: "\nNhập Khẩu",
+    titleBefore: "Dây Chuyền ",
+    titleAccent: "Rajoo",
     description:
-      "Hệ thống dây chuyền tự động hóa cao cấp từ Đức và Nhật Bản, đảm bảo tiến độ và công suất hàng triệu đơn vị.",
-    image: "/images/banner_factory_inside_1774519690173.png",
-    alt: "Thiết Bị",
-    badgeNumber: "20+",
-    badgeLabel: "Máy CNC Nhập Khẩu",
+      "Định lượng tự động và đồng đùn ba lớp A/B/C theo cấu trúc màng đã thống nhất.",
     cta1: { href: "#machinery", label: "Cơ Sở Vật Chất", icon: <Cog size={16} /> },
   },
   {
-    tag: "Quy Trình Chuẩn Quốc Tế",
-    titleBefore: "Khép Kín ",
-    titleAccent: "6 Bước",
-    titleAfter: "\nKiểm Soát",
+    tag: "Kiểm Soát Chất Lượng",
+    titleBefore: "Kiểm Tra ",
+    titleAccent: "Theo Từng Lô",
     description:
-      "Quản lý chất lượng gắt gao qua 6 khâu kiểm soát: từ tư vấn, thiết kế, sản xuất đến đóng gói xuất xưởng.",
-    image: "/images/banner_workflow_1774519717141.png",
-    alt: "Quy Trình",
-    badgeNumber: "6",
-    badgeLabel: "Bước Kiểm Soát",
+      "Kiểm tra độ dày, ngoại quan và các chỉ tiêu kỹ thuật theo mã hàng; nhận dạng cuộn để truy xuất theo lô.",
     cta1: { href: "#process", label: "Xem Quy Trình", icon: <ListChecks size={16} /> },
   },
   {
-    tag: "Đội Ngũ Tận Tâm",
-    titleBefore: "Thiết Kế ",
-    titleAccent: "Sáng Tạo",
-    titleAfter: "\nTận Tâm",
+    tag: "Tư Vấn Kỹ Thuật",
+    titleBefore: "Chọn Màng ",
+    titleAccent: "Theo Ứng Dụng",
     description:
-      "Đồng hành cùng khách hàng, tư vấn giải pháp thực tế, tối ưu chi phí và bứt phá giá trị thương hiệu của bạn.",
-    image: "/images/banner_office_1774519741007.png",
-    alt: "Đội Ngũ",
-    badgeNumber: "10+",
-    badgeLabel: "Năm Kinh Nghiệm",
+      "Trao đổi với Minh Tín về cấu trúc, khổ màng, độ dày và khả năng gia công cho ứng dụng của bạn.",
     cta1: { href: "/lien-he", label: "Liên Hệ Ngay", icon: <Headset size={16} /> },
   },
 ];
@@ -134,7 +111,7 @@ export default function HeroSlider() {
         muted
         playsInline
         preload="auto"
-        poster="/images/hero_banner.png"
+        poster="/images/process/thanh-pham-cuon-mang-lldpe.jpg"
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source src="/videos/video_top.mp4" type="video/mp4" />
@@ -161,7 +138,7 @@ export default function HeroSlider() {
                   <h1 className="mb-5 text-[clamp(2.2rem,4.2vw,3.6rem)] font-extrabold leading-[1.15] text-white tracking-[-0.02em]">
                     <MaskedWords
                       delayBase={100}
-                      segments={buildTitleSegments(s.titleBefore, s.titleAccent, s.titleAfter)}
+                      segments={buildTitleSegments(s.titleBefore, s.titleAccent)}
                     />
                   </h1>
 
