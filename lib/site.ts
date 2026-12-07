@@ -4,8 +4,9 @@ export const site = {
   name: "Minh Tín Plastics",
   shortName: "MTP",
   tagline: "Công ty cổ phần bao bì nhựa Minh Tín",
+  seoTitle: "Minh Tín Plastics | Sản xuất bao bì nhựa",
   description:
-    "Minh Tín sản xuất màng LLDPE thổi 3 lớp ABC dạng cuộn, trong suốt, không in, phục vụ gia công bao bì mềm.",
+    "Minh Tín Plastics sản xuất bao bì nhựa cho doanh nghiệp. Tìm hiểu các dòng sản phẩm, năng lực sản xuất và liên hệ để được tư vấn theo nhu cầu đóng gói.",
   url: siteUrl,
   email: "sales@minhtinjsc.com",
   contactEmail: "sales@minhtinjsc.com",

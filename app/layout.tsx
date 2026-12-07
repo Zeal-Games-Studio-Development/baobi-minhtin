@@ -17,7 +17,7 @@ const beVietnam = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.tagline}`,
+    default: site.seoTitle,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
+    title: site.seoTitle,
     description: site.description,
     images: ["/images/hero_banner.png"],
   },

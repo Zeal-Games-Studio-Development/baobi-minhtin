@@ -14,7 +14,7 @@ import ContactMap from "@/components/home/ContactMap";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name} | ${site.tagline}`,
+    title: site.seoTitle,
     description: site.description,
     url: site.url,
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.tagline}`,
+    title: site.seoTitle,
     description: site.description,
     images: [`${site.url}/images/hero_banner.png`],
   },
