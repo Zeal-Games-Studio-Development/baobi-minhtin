@@ -14,10 +14,10 @@ export default function ProductsShowcase() {
             <div>
               <div className="tag-label"><BoxSelect size={14} /> Danh Mục</div>
               <h2 className="mb-2 text-[clamp(1.8rem,3vw,2.8rem)] font-extrabold text-navy-900">
-                Sản Phẩm Tham Khảo
+                Sản phẩm chính
               </h2>
               <p className="max-w-xl text-grayline-600">
-                Một số mẫu bao bì trên sản phẩm thực tế của khách hàng Minh Tín.
+                Khám phá các dòng túi bao bì mềm do Minh Tín trực tiếp sản xuất.
               </p>
             </div>
             <Link href={routes.products} className="btn-ghost">
@@ -26,13 +26,8 @@ export default function ProductsShowcase() {
           </div>
         </Reveal>
 
-        <CustomerProductGallery />
+        <CustomerProductGallery featured category="flexible-packaging" />
 
-        <div className="mt-12 text-center">
-          <Link href={routes.products} className="btn-ghost" style={{ fontSize: "1rem", padding: "16px 40px" }}>
-            Xem Toàn Bộ Danh Mục <ArrowRight size={16} />
-          </Link>
-        </div>
       </div>
     </section>
   );

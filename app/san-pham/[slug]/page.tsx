@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PaperclipIcon, Phone, FileText } from "lucide-react";
 import { getProductRepository } from "@/lib/products";
 import ProductGallery from "@/components/product/ProductGallery";
+import SpecsTable from "@/components/product/SpecsTable";
 import ProductDetailImages from "@/components/product/ProductDetailImages";
 import { ProductJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
@@ -49,8 +50,7 @@ export async function generateMetadata({
       images: [
         {
           url: ogImageUrl,
-          width: 1200,
-          height: 630,
+          ...(firstImage ? {} : { width: 1200, height: 630 }),
           alt: firstImage?.alt ?? product.name,
         },
       ],
@@ -79,10 +79,11 @@ export default async function ProductDetailPage({
   const repo = getProductRepository();
   const product = await repo.getBySlug(slug);
   if (!product) notFound();
+  const isReference = product.category === "flexible-packaging";
 
   return (
     <main className="bg-white py-20">
-      <ProductJsonLd product={product} />
+      {!isReference && <ProductJsonLd product={product} />}
       <BreadcrumbJsonLd
         items={[
           { name: "Trang Chủ", url: "/" },
@@ -92,7 +93,7 @@ export default async function ProductDetailPage({
       />
 
       <div className="container-x">
-        <nav className="mb-8 flex items-center gap-2 text-[0.85rem] text-grayline-600">
+        <nav aria-label="Đường dẫn điều hướng" className="mb-8 flex flex-wrap items-center gap-2 text-[0.85rem] text-grayline-600">
           <Link href="/" className="hover:text-orange-500">Trang Chủ</Link>
           <span>/</span>
           <Link href="/san-pham" className="hover:text-orange-500">Sản Phẩm</Link>
@@ -104,6 +105,7 @@ export default async function ProductDetailPage({
           <ProductGallery images={product.images} />
 
           <div className="flex h-full flex-col">
+            <p className="mb-2 text-sm font-semibold text-navy-700">{product.categoryLabel}</p>
             <h1 className="mb-4 text-3xl font-extrabold text-navy-900 md:text-4xl">
               {product.name}
             </h1>
@@ -121,6 +123,12 @@ export default async function ProductDetailPage({
                 )}
               </div>
 
+            {product.specs.length > 0 && (
+              <section className="mt-6">
+                <h2 className="mb-3 text-lg font-bold text-navy-900">Thông số kỹ thuật</h2>
+                <SpecsTable specs={product.specs} />
+              </section>
+            )}
             <div className="mt-6 flex flex-wrap gap-4">
               {product.ctas.map((cta) => (
                 <Link

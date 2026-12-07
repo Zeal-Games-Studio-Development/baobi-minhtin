@@ -6,7 +6,7 @@ import { site, routes } from "@/lib/site";
 
 export default async function Footer() {
   const repo = getProductRepository();
-  const products = await repo.list({ latest: true, limit: 5 });
+  const products = await repo.list({ category: "pe-film" });
 
   return (
     <footer className="border-t border-white/5 bg-[#0A1929] px-0 pt-20 pb-7 text-white/60">
@@ -17,8 +17,7 @@ export default async function Footer() {
               <Image src="/images/logo-inverse.svg" alt="Minh Tín Plastics" width={588} height={658} className="h-[60px] w-auto" />
             </Link>
             <p className="max-w-xs text-[0.92rem] leading-relaxed">
-              Công ty TNHH Nhựa & Bao Bì Minh Tín tiên phong mang đến giải pháp
-              bao bì cao cấp, tối ưu chi phí cho thị trường B2B toàn cầu.
+              Công ty Cổ phần Bao bì Nhựa Minh Tín sản xuất màng LLDPE thổi 3 lớp ABC dạng cuộn, phục vụ gia công bao bì mềm.
             </p>
           </div>
 
@@ -32,6 +31,7 @@ export default async function Footer() {
                   {product.name}
                 </FooterLi>
               ))}
+              <FooterLi href={routes.products}>Sản phẩm chính</FooterLi>
             </ul>
           </div>
 
