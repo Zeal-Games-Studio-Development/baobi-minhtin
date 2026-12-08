@@ -1,69 +1,46 @@
 import type { NewsArticle } from "@/lib/news/types";
 
-/**
- * Seed news data. Replace with a CMS / REST adapter by swapping
- * implementation in `lib/news/repository.ts`.
- */
 export const news: NewsArticle[] = [
   {
-    slug: "nang-cap-10-day-chuyen-be-dap-2026",
-    title:
-      "Minh Tín Plastics nâng cấp dây chuyền bế dập carton",
-    publishedAt: "2026-11-25",
-    displayDate: "25/11/2026",
-    tag: "Vận Hành",
+    slug: "day-chuyen-thoi-mang-lldpe-3-lop-rajoo",
+    title: "Bên trong dây chuyền thổi màng LLDPE 3 lớp của Minh Tín",
+    publishedAt: "2026-12-08",
+    displayDate: "08/12/2026",
+    tag: "Công Nghệ",
     image: {
-      src: "/images/banner_workflow_1774519717141.png",
-      alt: "Dây chuyền bế dập carton hiện đại",
+      src: "/images/process/day-chuyen-thoi-mang-3-lop-rajoo.jpg",
+      alt: "Các cụm cấp liệu, thổi và cuộn màng trên dây chuyền Rajoo",
     },
     excerpt:
-      "Minh Tín Plastics cải tiến công đoạn bế dập carton để phục vụ tốt hơn các đơn hàng bao bì của khách hàng doanh nghiệp.",
+      "Tại nhà xưởng ở xã Mỹ Yên, Tây Ninh, Minh Tín vận hành dây chuyền Rajoo để sản xuất màng LLDPE trong suốt, không in. Tỷ lệ ba lớp màng được thiết lập theo từng mã hàng để phù hợp với công đoạn gia công tiếp theo.",
     bodyHtml: `
-      <p>Sau hơn 6 tháng chuẩn bị, Minh Tín Plastics đưa dây chuyền bế dập carton đã nâng cấp vào vận hành để sản xuất thùng carton chịu lực 5–7 lớp cho đơn hàng xuất khẩu.</p>
-      <p>Hệ thống mới sử dụng cảm biến laser kiểm soát vị trí bế chính xác đến 0.1mm, loại bỏ sai số khi gia công thùng carton kích thước lớn — một vấn đề thường gặp với dây chuyền cũ.</p>
-      <h3>Tác động đến khách hàng B2B</h3>
-      <ul>
-        <li>Hỗ trợ gia công thùng carton kích thước lớn.</li>
-        <li>Đáp ứng được tiêu chuẩn ISTA 2A cho hàng xuất khẩu thị trường Mỹ, EU.</li>
-      </ul>
-      <p>Khách hàng quan tâm có thể liên hệ bộ phận B2B qua hotline để được khảo sát và báo giá miễn phí.</p>
+      <p><strong>Tại nhà xưởng ở xã Mỹ Yên, Tây Ninh, Minh Tín vận hành dây chuyền Rajoo để sản xuất màng LLDPE trong suốt, không in. Tỷ lệ ba lớp màng được thiết lập theo từng mã hàng để phù hợp với công đoạn gia công tiếp theo.</strong></p>
+      <p>Quy trình bắt đầu ở cụm cấp liệu. Nguyên liệu được phối trộn theo công thức và kiểm tra mã lô trước khi đưa vào máy. Sau khi qua đầu khuôn, màng được kéo và làm mát trên tháp, rồi thu lại thành cuộn. Đây là dạng thành phẩm Minh Tín tập trung sản xuất để phục vụ các công đoạn gia công bao bì mềm.</p>
+      <h2>Ba lớp trong một cuộn màng</h2>
+      <p>Nhìn bên ngoài, cuộn màng trong suốt khó phân biệt từng lớp. Trong cấu trúc ABC, lớp ngoài được thiết kế theo yêu cầu về bề mặt và khả năng gia công. Lớp giữa góp phần tạo độ dày và đặc tính cơ học của màng, còn lớp trong có thể được điều chỉnh theo yêu cầu hàn dán.</p>
+      <p>Sự khác biệt giữa các lớp là lý do khổ và độ dày chưa đủ để mô tả một cuộn màng đặt theo yêu cầu. Chẳng hạn, nếu màng được dùng làm lớp hàn dán trong một cấu trúc ghép, khả năng tạo đường hàn là tiêu chí cần thống nhất cùng với kích thước cuộn. Minh Tín và khách hàng xác định các yêu cầu này theo từng mã hàng và mục đích gia công.</p>
     `,
-    author: { name: "Phòng Truyền Thông MTP", role: "Editor" },
     listingOrder: 1,
-    seo: {
-      title: "MTP nâng cấp dây chuyền bế dập carton",
-      description:
-        "Minh Tín Plastics cải tiến công đoạn bế dập carton để phục vụ tốt hơn các đơn hàng bao bì của khách hàng doanh nghiệp.",
-    },
   },
   {
-    slug: "chung-nhan-than-thien-moi-truong-2026",
-    title:
-      "Minh Tín Plastics đạt chứng nhận chuẩn đánh giá thân thiện môi trường năm 2026",
-    publishedAt: "2026-09-05",
-    displayDate: "05/09/2026",
-    tag: "Hoạt Động",
+    slug: "kiem-tra-chat-luong-cuon-mang-lldpe",
+    title: "Một cuộn màng LLDPE được kiểm tra những gì trước khi giao?",
+    publishedAt: "2026-12-08",
+    displayDate: "08/12/2026",
+    tag: "Vận Hành",
     image: {
-      src: "/images/banner_factory_outside_1774519666223.png",
-      alt: "Nhà máy MTP đạt chuẩn xanh",
+      src: "/images/process/khu-vuc-kiem-tra-chat-luong.jpg",
+      alt: "Nhân viên thao tác tại khu vực kiểm tra chất lượng của Minh Tín",
     },
     excerpt:
-      "Chứng nhận Green Manufacturing 2026 ghi nhận việc Minh Tín Plastics sử dụng hạt nhựa tái chế cho dòng Eco và triển khai chương trình thu hồi bao bì sau sử dụng.",
+      "Độ dày, độ bền kéo và ngoại quan là những chỉ tiêu Minh Tín kiểm tra trên màng LLDPE. Tùy mục đích gia công, việc đánh giá còn có thể bao gồm hệ số ma sát và độ bền đường hàn.",
     bodyHtml: `
-      <p>Tháng 9 vừa qua, Minh Tín Plastics chính thức được trao chứng nhận <strong>Green Manufacturing 2026</strong> bởi Hiệp hội Bao bì Việt Nam.</p>
-      <p>Chứng nhận ghi nhận các nỗ lực:</p>
-      <ul>
-        <li>Sử dụng hạt nhựa tái chế cho dòng sản phẩm Eco.</li>
-        <li>Chương trình thu hồi và tái chế bao bì sau sử dụng cho khách hàng B2B lớn.</li>
-      </ul>
-      <p>Chứng nhận này giúp Minh Tín Plastics từng bước đáp ứng các yêu cầu về môi trường của thị trường EU.</p>
+      <p><strong>Độ dày, độ bền kéo và ngoại quan là những chỉ tiêu Minh Tín kiểm tra trên màng LLDPE. Tùy mục đích gia công, việc đánh giá còn có thể bao gồm hệ số ma sát và độ bền đường hàn.</strong></p>
+      <p>Việc kiểm soát bắt đầu trước khi màng thành hình, từ khâu đối chiếu mã lô và tỷ lệ phối trộn nguyên liệu. Sau công đoạn thổi màng, khâu kiểm tra thành phẩm xem xét cả độ dày và độ đồng đều theo khổ hoặc theo cuộn. Phép thử kéo cho biết màng chịu lực và giãn ra như thế nào, trong khi kiểm tra ngoại quan giúp phát hiện những lỗi như lỗ kim, dị vật, vết xước hoặc nếp gấp.</p>
+      <h2>Chỉ tiêu nào phụ thuộc vào cách dùng màng?</h2>
+      <p>Khi độ trượt của bề mặt có ảnh hưởng đến công đoạn gia công, hệ số ma sát (COF) có thể được đánh giá theo phương pháp thử đã thống nhất. Nếu màng đảm nhiệm vai trò hàn dán trong cấu trúc bao bì, khả năng hàn và độ bền đường hàn là những chỉ tiêu cần xem xét. Các phép thử này được xác định theo yêu cầu của từng mã hàng, thay vì coi mọi cuộn màng có cùng mục đích sử dụng.</p>
+      <p>Ngoài các chỉ tiêu của màng, Minh Tín còn kiểm tra tình trạng cuộn, tem nhãn và mã lô. Nếu phát sinh vấn đề ở công đoạn sau, mã lô là căn cứ để xác định cuộn màng thuộc lô sản xuất nào.</p>
     `,
-    author: { name: "Phòng Truyền Thông MTP" },
-    listingOrder: 3,
-    seo: {
-      title: "MTP đạt chứng nhận Green Manufacturing 2026",
-      description:
-        "Chứng nhận Green Manufacturing 2026 ghi nhận việc Minh Tín Plastics sử dụng hạt nhựa tái chế cho dòng Eco và triển khai chương trình thu hồi bao bì sau sử dụng.",
-    },
+    listingOrder: 2,
   },
 ];

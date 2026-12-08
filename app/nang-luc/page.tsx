@@ -86,19 +86,6 @@ export default function NangLucPage() {
     <main>
       {/* ── HERO ── */}
       <section className="relative flex min-h-[60vh] items-center overflow-hidden bg-navy-900">
-        {/* Background image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/banner_factory_outside_1774519666223.png"
-            alt="Nhà máy Minh Tín Plastics"
-            fill
-            sizes="100vw"
-            className="object-cover opacity-20"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/80 to-transparent" />
-        </div>
-
         {/* Decorative glow */}
         <span className="pointer-events-none absolute -right-52 -top-52 h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(244,111,34,0.12)_0%,transparent_60%)]" />
 
@@ -143,20 +130,11 @@ export default function NangLucPage() {
         <div className="pointer-events-none absolute -right-36 -top-24 h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(244,111,34,0.06)_0%,transparent_70%)]" />
         <div className="container-x">
           <div className="grid items-center gap-20 lg:grid-cols-[1.1fr_0.9fr]">
-            <Reveal>
+            <Reveal className="hidden lg:block">
               <div className="relative">
-                <div className="relative h-[480px] w-full overflow-hidden rounded-lg shadow-lgnavy">
-                  <Image
-                    src="/images/about_team.png"
-                    alt="Đội ngũ Minh Tín Plastics"
-                    fill
-                    sizes="(max-width:1024px) 100vw, 55vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-8 -right-8 hidden h-40 w-56 overflow-hidden rounded-md border-[5px] border-offwhite shadow-lgnavy md:block">
+                <div className="relative h-[380px] overflow-hidden rounded-lg shadow-lgnavy">
                   <div className="relative h-full w-full">
-                    <Image src="/images/factory.png" alt="Nhà máy" fill sizes="220px" className="object-cover" />
+                    <Image src="/images/factory.png" alt="Nhà máy" fill sizes="45vw" className="object-cover" />
                   </div>
                 </div>
                 <div className="absolute left-[-25px] top-8 hidden min-w-[120px] rounded-md border-2 border-white/10 bg-navy-700 px-5 py-5 text-center text-white shadow-navy md:block">

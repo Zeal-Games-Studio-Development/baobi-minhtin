@@ -27,9 +27,8 @@ export async function generateMetadata({
   const title = article.seo?.title ?? article.title;
   const description = article.seo?.description ?? article.excerpt;
   const url = `${site.url}/tin-tuc/${article.slug}`;
-  const ogImage = article.image.src.startsWith("http")
-    ? article.image.src
-    : `${site.url}${article.image.src}`;
+  const cover = article.image;
+  const ogImage = cover && new URL(cover.src, site.url).href;
 
   return {
     title,
@@ -45,20 +44,13 @@ export async function generateMetadata({
       publishedTime: article.publishedAt,
       authors: article.author ? [article.author.name] : [site.name],
       tags: [article.tag],
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: article.image.alt,
-        },
-      ],
+      images: ogImage && cover ? [{ url: ogImage, width: 1200, height: 630, alt: cover.alt }] : [],
     },
     twitter: {
-      card: "summary_large_image",
+      card: ogImage ? "summary_large_image" : "summary",
       title,
       description,
-      images: [ogImage],
+      images: ogImage ? [ogImage] : [],
     },
   };
 }
@@ -113,16 +105,18 @@ export default async function NewsDetailPage({
         </header>
 
         <div className="container-x max-w-4xl py-12">
-          <div className="relative mb-10 aspect-[1200/630] w-full overflow-hidden rounded-lg shadow-card">
-            <Image
-              src={article.image.src}
-              alt={article.image.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 900px"
-              className="object-cover"
-              priority
-            />
-          </div>
+          {article.image && (
+            <div className="relative mb-10 aspect-[1200/630] w-full overflow-hidden rounded-lg shadow-card">
+              <Image
+                src={article.image.src}
+                alt={article.image.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 900px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          )}
 
           <div
             className="prose prose-lg max-w-none text-grayline-800
