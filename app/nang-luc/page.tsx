@@ -24,7 +24,6 @@ import Reveal from "@/components/Reveal";
 import StatsBar from "@/components/home/StatsBar";
 import MachineryScroll from "@/components/home/MachineryScroll";
 import CapacityProcess from "@/components/home/CapacityProcess";
-import PartnersMarquee from "@/components/home/PartnersMarquee";
 
 export const metadata: Metadata = {
   title: `Năng Lực Sản Xuất | ${site.name}`,
@@ -247,9 +246,6 @@ export default function NangLucPage() {
 
       {/* ── QUY TRÌNH ── */}
       <CapacityProcess />
-
-      {/* ── ĐỐI TÁC ── */}
-      <PartnersMarquee />
 
       {/* ── CTA ── */}
       <section className="relative overflow-hidden bg-navy-900 py-20">

@@ -82,6 +82,22 @@ const film: Product = {
   listingOrder: 0,
 };
 
+const palletWrap: Product = {
+  slug: "mang-pe-stretch",
+  name: "Màng quấn pallet công nghiệp",
+  category: "pe-film",
+  categoryLabel: "Màng PE quấn hàng",
+  shortDescription: "Màng PE co giãn dạng cuộn, dùng để quấn và cố định kiện hàng trên pallet.",
+  priceLabel: "Liên hệ báo giá",
+  images: [{ src: "/images/mang-quan-pallet.jpg", alt: "Bốn cuộn màng PE trong suốt dùng để quấn pallet" }],
+  specs: [],
+  ctas: [
+    { label: "Yêu cầu báo giá", href: "/lien-he", variant: "primary", icon: "paper-plane" },
+    { label: `Gọi tư vấn: ${site.hotline}`, href: site.hotlineHref, variant: "outline", icon: "phone" },
+  ],
+  listingOrder: 1,
+};
+
 const samples: Product[] = packagingStyles.map((style, index) => ({
   slug: style.slug,
   name: style.name,
@@ -97,7 +113,7 @@ const samples: Product[] = packagingStyles.map((style, index) => ({
   ctas: [{ label: "Yêu cầu báo giá", href: "/lien-he", variant: "primary", icon: "paper-plane" }],
   seo: { title: style.name, description: style.description },
   featured: index < 3,
-  listingOrder: index + 1,
+  listingOrder: index + 2,
 }));
 
-export const products: Product[] = [film, ...samples];
+export const products: Product[] = [film, palletWrap, ...samples];

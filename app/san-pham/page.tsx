@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
-const title = "Sản phẩm bao bì mềm Minh Tín";
-const description = "Khám phá các dòng túi bao bì mềm do Minh Tín trực tiếp sản xuất.";
+const title = "Màng nhựa và bao bì mềm Minh Tín";
+const description = "Khám phá màng LLDPE thổi 3 lớp ABC, màng quấn pallet và các dòng túi bao bì mềm.";
 
 export const metadata: Metadata = {
   title,
@@ -45,7 +45,11 @@ export default function ProductsPage() {
       <section className="bg-offwhite py-16">
         <div className="container-x space-y-14">
           <section>
-            <h2 className="mb-6 text-2xl font-bold text-navy-900">Sản phẩm chính</h2>
+            <h2 className="mb-6 text-2xl font-bold text-navy-900">Màng nhựa</h2>
+            <CustomerProductGallery category="pe-film" />
+          </section>
+          <section>
+            <h2 className="mb-6 text-2xl font-bold text-navy-900">Túi bao bì mềm</h2>
             <CustomerProductGallery category="flexible-packaging" />
           </section>
         </div>

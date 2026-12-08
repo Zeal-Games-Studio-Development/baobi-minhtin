@@ -4,8 +4,10 @@ import { ArrowRight } from "lucide-react";
 import { getProductRepository } from "@/lib/products";
 import type { ProductCategory } from "@/lib/products/types";
 
-export default async function CustomerProductGallery({ featured, category }: { featured?: boolean; category?: ProductCategory }) {
-  const products = await getProductRepository().list({ featured, category });
+export default async function CustomerProductGallery({ featured, category, slugs }: { featured?: boolean; category?: ProductCategory; slugs?: readonly string[] }) {
+  const listed = await getProductRepository().list({ featured, category });
+  const productsBySlug = new Map(listed.map((product) => [product.slug, product]));
+  const products = slugs ? slugs.flatMap((slug) => productsBySlug.get(slug) ?? []) : listed;
 
   return (
     <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

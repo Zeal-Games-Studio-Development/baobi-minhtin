@@ -6,7 +6,10 @@ import { site, routes } from "@/lib/site";
 
 export default async function Footer() {
   const repo = getProductRepository();
-  const products = await repo.list({ category: "pe-film" });
+  const [films, packaging] = await Promise.all([
+    repo.list({ category: "pe-film" }),
+    repo.list({ category: "flexible-packaging", featured: true }),
+  ]);
 
   return (
     <footer className="border-t border-white/5 bg-[#0A1929] px-0 pt-20 pb-7 text-white/60">
@@ -23,16 +26,18 @@ export default async function Footer() {
 
           <div>
             <h4 className="relative mb-5 pb-3 text-base font-bold text-white after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:bg-orange-500 after:content-['']">
-              Sản Phẩm Chính
+              Sản phẩm chính
             </h4>
-            <ul className="space-y-3">
-              {products.map((product) => (
-                <FooterLi key={product.slug} href={routes.product(product.slug)}>
-                  {product.name}
-                </FooterLi>
-              ))}
-              <FooterLi href={routes.products}>Sản phẩm chính</FooterLi>
-            </ul>
+            <nav aria-label="Sản phẩm chính">
+              <ul className="space-y-1">
+                {[...films, ...packaging.slice(0, 2)].map((product) => (
+                  <FooterLi key={product.slug} href={routes.product(product.slug)}>
+                    {product.name}
+                  </FooterLi>
+                ))}
+                <FooterLi href={routes.products}>Xem tất cả sản phẩm</FooterLi>
+              </ul>
+            </nav>
           </div>
 
           <div>
@@ -68,7 +73,7 @@ export default async function Footer() {
 function FooterLi({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-[0.92rem] transition-all hover:pl-2 hover:text-orange-400">
+      <Link href={href} className="inline-flex min-h-11 items-center rounded-sm py-2 text-base text-white/80 hover:text-orange-400 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
         {children}
       </Link>
     </li>

@@ -7,7 +7,6 @@ import WhyUsBento from "@/components/home/WhyUsBento";
 import ProductsShowcase from "@/components/home/ProductsShowcase";
 import MachineryScroll from "@/components/home/MachineryScroll";
 import CapacityProcess from "@/components/home/CapacityProcess";
-import PartnersMarquee from "@/components/home/PartnersMarquee";
 import FaqAccordion from "@/components/home/FaqAccordion";
 import ContactMap from "@/components/home/ContactMap";
 
@@ -47,7 +46,6 @@ export default function HomePage() {
       <ProductsShowcase />
       <MachineryScroll />
       <CapacityProcess />
-      <PartnersMarquee />
       <FaqAccordion />
       <ContactMap />
     </main>

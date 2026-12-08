@@ -17,7 +17,7 @@ export default function ProductsShowcase() {
                 Sản phẩm chính
               </h2>
               <p className="max-w-xl text-grayline-600">
-                Khám phá các dòng túi bao bì mềm do Minh Tín trực tiếp sản xuất.
+                Khám phá hai dòng màng nhựa và mẫu túi bao bì mềm nổi bật của Minh Tín.
               </p>
             </div>
             <Link href={routes.products} className="btn-ghost">
@@ -26,7 +26,7 @@ export default function ProductsShowcase() {
           </div>
         </Reveal>
 
-        <CustomerProductGallery featured category="flexible-packaging" />
+        <CustomerProductGallery slugs={["mang-lldpe-3-lop-abc", "mang-pe-stretch", "tui-dung-co-voi"]} />
 
       </div>
     </section>
