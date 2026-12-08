@@ -4,7 +4,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
 const title = "Màng nhựa và bao bì mềm Minh Tín";
-const description = "Khám phá màng LLDPE thổi 3 lớp ABC, màng quấn pallet và các dòng túi bao bì mềm.";
+const description = "Khám phá màng LLDPE thổi 3 lớp ABC và các dòng túi bao bì mềm.";
 
 export const metadata: Metadata = {
   title,

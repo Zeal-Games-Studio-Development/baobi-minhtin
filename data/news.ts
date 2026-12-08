@@ -37,38 +37,6 @@ export const news: NewsArticle[] = [
     },
   },
   {
-    slug: "ra-mat-mang-pe-xanh-reu-thong-minh",
-    title:
-      "Ra mắt dòng Màng PE xanh rêu thông minh: Tiết kiệm tối đa, độ đàn hồi cực đại",
-    publishedAt: "2026-10-18",
-    displayDate: "18/10/2026",
-    tag: "Sản Phẩm",
-    image: {
-      src: "/images/mang_pe.png",
-      alt: "Màng PE xanh rêu mới",
-    },
-    excerpt:
-      "Dòng màng PE thế hệ mới với công nghệ đùn 5 lớp, độ co giãn 350%, chống tia UV và tiết kiệm 25% trọng lượng so với sản phẩm cùng độ dày.",
-    bodyHtml: `
-      <p>Minh Tín Plastics chính thức giới thiệu <strong>dòng Màng PE xanh rêu thông minh</strong> ứng dụng công nghệ đùn phim 5 lớp tiên tiến nhất hiện nay.</p>
-      <h3>Đặc tính nổi bật</h3>
-      <ul>
-        <li>Độ co giãn lên đến <strong>350%</strong> (cao hơn 50% so với màng PE truyền thống).</li>
-        <li>Tiết kiệm <strong>25% trọng lượng</strong> trên cùng kiện hàng.</li>
-        <li>Khả năng chống tia UV, phù hợp lưu kho ngoài trời và vận chuyển đường biển.</li>
-        <li>Màu xanh rêu giúp phân biệt nhanh khi quấn pallet trong kho lớn.</li>
-      </ul>
-      <p>Sản phẩm hiện đã có sẵn trong kho với MOQ từ 500 cuộn. Liên hệ để nhận mẫu thử miễn phí.</p>
-    `,
-    author: { name: "Phòng R&D MTP" },
-    listingOrder: 2,
-    seo: {
-      title: "Ra mắt Màng PE xanh rêu thông minh — đùn 5 lớp",
-      description:
-        "Màng PE thế hệ mới của MTP: co giãn 350%, tiết kiệm 25% trọng lượng, chống UV. MOQ 500 cuộn, có mẫu thử miễn phí.",
-    },
-  },
-  {
     slug: "chung-nhan-than-thien-moi-truong-2026",
     title:
       "Minh Tín Plastics đạt chứng nhận chuẩn đánh giá thân thiện môi trường năm 2026",

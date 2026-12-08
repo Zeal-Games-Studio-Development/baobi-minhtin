@@ -69,7 +69,6 @@ Khi có endpoint backend, chỉ cần:
 ```
 22 routes total (tăng từ 19):
 ├ /news/nang-cap-10-day-chuyen-be-dap-2026
-├ /news/ra-mat-mang-pe-xanh-reu-thong-minh
 └ /news/chung-nhan-than-thien-moi-truong-2026
 ```
 
@@ -109,7 +108,6 @@ Route (app)                                 Size  First Load JS
 ├ ○ /news
 ├ ○ /products
 ├ ● /products/[slug]                     1.03 kB         112 kB
-│   ├ /products/mang-pe-stretch
 │   ├ /products/thung-carton-5-7-lop
 │   ├ /products/hop-cod-ship
 │   └ [+7 more paths]          ← 10 slugs total
