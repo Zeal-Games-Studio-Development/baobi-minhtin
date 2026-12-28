@@ -23,18 +23,17 @@ import { site, routes } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import StatsBar from "@/components/home/StatsBar";
 import MachineryScroll from "@/components/home/MachineryScroll";
-import ProcessTimeline from "@/components/home/ProcessTimeline";
-import PartnersMarquee from "@/components/home/PartnersMarquee";
+import CapacityProcess from "@/components/home/CapacityProcess";
 
 export const metadata: Metadata = {
   title: `Năng Lực Sản Xuất | ${site.name}`,
   description:
-    "Khám phá năng lực sản xuất vượt trội của Minh Tín Plastics – nhà máy 5.000m² đạt chuẩn ISO 9001:2015, máy móc nhập khẩu Đức & Nhật Bản, đội ngũ 10+ năm kinh nghiệm.",
+    "Khám phá năng lực sản xuất của Minh Tín Plastics: nhà máy đạt tiêu chuẩn ISO 9001:2015, thiết bị nhập khẩu và đội ngũ kỹ sư có hơn 10 năm kinh nghiệm.",
   alternates: { canonical: `${site.url}/nang-luc` },
   openGraph: {
     title: `Năng Lực Sản Xuất | ${site.name}`,
     description:
-      "Khám phá năng lực sản xuất vượt trội của Minh Tín Plastics – nhà máy 5.000m² đạt chuẩn ISO 9001:2015.",
+      "Khám phá năng lực sản xuất bao bì của Minh Tín Plastics tại nhà máy đạt tiêu chuẩn ISO 9001:2015.",
     url: `${site.url}/nang-luc`,
     type: "website",
     locale: "vi_VN",
@@ -51,7 +50,7 @@ const strengths = [
   {
     icon: <Cog size={22} />,
     title: "Máy Móc Tân Tiến Nhập Khẩu",
-    desc: "Dây chuyền sản xuất hiện đại từ Đức và Nhật Bản, công suất hàng triệu đơn vị mỗi tháng.",
+    desc: "Dây chuyền sản xuất hiện đại có công suất hàng triệu đơn vị mỗi tháng.",
   },
   {
     icon: <Paintbrush size={22} />,
@@ -87,19 +86,6 @@ export default function NangLucPage() {
     <main>
       {/* ── HERO ── */}
       <section className="relative flex min-h-[60vh] items-center overflow-hidden bg-navy-900">
-        {/* Background image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/banner_factory_outside_1774519666223.png"
-            alt="Nhà máy Minh Tín Plastics"
-            fill
-            sizes="100vw"
-            className="object-cover opacity-20"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/80 to-transparent" />
-        </div>
-
         {/* Decorative glow */}
         <span className="pointer-events-none absolute -right-52 -top-52 h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(244,111,34,0.12)_0%,transparent_60%)]" />
 
@@ -120,8 +106,8 @@ export default function NangLucPage() {
               <span className="text-orange-400">Minh Tín Plastics</span>
             </h1>
             <p className="mb-9 max-w-2xl text-[1.08rem] leading-[1.75] text-white/65">
-              Nhà máy 5.000m² đạt chuẩn ISO 9001:2015 – trang thiết bị nhập khẩu từ Đức & Nhật Bản –
-              đội ngũ kỹ sư dày dạn 10+ năm kinh nghiệm. Chúng tôi là đối tác sản xuất bao bì B2B
+              Nhà máy đạt tiêu chuẩn ISO 9001:2015, sử dụng trang thiết bị nhập khẩu và có đội ngũ kỹ sư
+              với hơn 10 năm kinh nghiệm. Chúng tôi là đối tác sản xuất bao bì B2B
               hàng đầu tại Việt Nam.
             </p>
             <div className="flex flex-wrap gap-4">
@@ -144,20 +130,11 @@ export default function NangLucPage() {
         <div className="pointer-events-none absolute -right-36 -top-24 h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(244,111,34,0.06)_0%,transparent_70%)]" />
         <div className="container-x">
           <div className="grid items-center gap-20 lg:grid-cols-[1.1fr_0.9fr]">
-            <Reveal>
+            <Reveal className="hidden lg:block">
               <div className="relative">
-                <div className="relative h-[480px] w-full overflow-hidden rounded-lg shadow-lgnavy">
-                  <Image
-                    src="/images/about_team.png"
-                    alt="Đội ngũ Minh Tín Plastics"
-                    fill
-                    sizes="(max-width:1024px) 100vw, 55vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-8 -right-8 hidden h-40 w-56 overflow-hidden rounded-md border-[5px] border-offwhite shadow-lgnavy md:block">
+                <div className="relative h-[380px] overflow-hidden rounded-lg shadow-lgnavy">
                   <div className="relative h-full w-full">
-                    <Image src="/images/factory.png" alt="Nhà máy" fill sizes="220px" className="object-cover" />
+                    <Image src="/images/factory.png" alt="Nhà máy" fill sizes="45vw" className="object-cover" />
                   </div>
                 </div>
                 <div className="absolute left-[-25px] top-8 hidden min-w-[120px] rounded-md border-2 border-white/10 bg-navy-700 px-5 py-5 text-center text-white shadow-navy md:block">
@@ -179,8 +156,8 @@ export default function NangLucPage() {
                   bao bì toàn diện, cung ứng giải pháp đóng gói chuyên biệt cho đa lĩnh vực.
                 </p>
                 <p className="mb-8 text-grayline-600">
-                  Quy mô xưởng 5.000m² đạt chuẩn ISO 9001:2015, kết hợp đội ngũ kỹ sư
-                  dày dạn kinh nghiệm và dây chuyền nhập khẩu hiện đại nhất.
+                  Nhà máy đạt tiêu chuẩn ISO 9001:2015, với đội ngũ kỹ sư
+                  giàu kinh nghiệm và dây chuyền sản xuất nhập khẩu.
                 </p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mb-8">
                   {[
@@ -246,10 +223,7 @@ export default function NangLucPage() {
       <MachineryScroll />
 
       {/* ── QUY TRÌNH ── */}
-      <ProcessTimeline />
-
-      {/* ── ĐỐI TÁC ── */}
-      <PartnersMarquee />
+      <CapacityProcess />
 
       {/* ── CTA ── */}
       <section className="relative overflow-hidden bg-navy-900 py-20">

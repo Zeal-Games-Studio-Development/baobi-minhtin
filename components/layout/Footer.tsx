@@ -6,7 +6,10 @@ import { site, routes } from "@/lib/site";
 
 export default async function Footer() {
   const repo = getProductRepository();
-  const products = await repo.list({ latest: true, limit: 5 });
+  const [films, packaging] = await Promise.all([
+    repo.list({ category: "pe-film" }),
+    repo.list({ category: "flexible-packaging", featured: true }),
+  ]);
 
   return (
     <footer className="border-t border-white/5 bg-[#0A1929] px-0 pt-20 pb-7 text-white/60">
@@ -14,25 +17,27 @@ export default async function Footer() {
         <div className="mb-14 grid gap-14 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1.5fr]">
           <div>
             <Link href="/" className="mb-5 inline-block">
-              <Image src="/images/logo.svg" alt="MI Logo" width={200} height={60} className="h-[60px] w-auto" />
+              <Image src="/images/logo-inverse.svg" alt="Minh Tín Plastics" width={588} height={658} className="h-[60px] w-auto" />
             </Link>
             <p className="max-w-xs text-[0.92rem] leading-relaxed">
-              Công ty TNHH Nhựa & Bao Bì Minh Tín tiên phong mang đến giải pháp
-              bao bì cao cấp, tối ưu chi phí cho thị trường B2B toàn cầu.
+              Công ty Cổ phần Bao bì Nhựa Minh Tín sản xuất màng LLDPE thổi 3 lớp ABC dạng cuộn, phục vụ gia công bao bì mềm.
             </p>
           </div>
 
           <div>
             <h4 className="relative mb-5 pb-3 text-base font-bold text-white after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:bg-orange-500 after:content-['']">
-              Sản Phẩm Chính
+              Sản phẩm chính
             </h4>
-            <ul className="space-y-3">
-              {products.map((product) => (
-                <FooterLi key={product.slug} href={routes.product(product.slug)}>
-                  {product.name}
-                </FooterLi>
-              ))}
-            </ul>
+            <nav aria-label="Sản phẩm chính">
+              <ul className="space-y-1">
+                {[...films, ...packaging.slice(0, 2)].map((product) => (
+                  <FooterLi key={product.slug} href={routes.product(product.slug)}>
+                    {product.name}
+                  </FooterLi>
+                ))}
+                <FooterLi href={routes.products}>Xem tất cả sản phẩm</FooterLi>
+              </ul>
+            </nav>
           </div>
 
           <div>
@@ -68,7 +73,7 @@ export default async function Footer() {
 function FooterLi({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-[0.92rem] transition-all hover:pl-2 hover:text-orange-400">
+      <Link href={href} className="inline-flex min-h-11 items-center rounded-sm py-2 text-base text-white/80 hover:text-orange-400 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
         {children}
       </Link>
     </li>

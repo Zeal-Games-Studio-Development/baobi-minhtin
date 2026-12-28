@@ -5,7 +5,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingButtons from "@/components/layout/FloatingButtons";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
-import LiveReloader from "@/components/LiveReloader";
 import { site } from "@/lib/site";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -18,24 +17,22 @@ const beVietnam = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.tagline}`,
+    default: site.seoTitle,
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  icons: {
-    icon: [{ url: "/images/logo.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/images/logo.svg", type: "image/svg+xml" }],
-  },
+  // Favicons come from the file conventions: app/favicon.ico (legacy),
+  // app/icon.svg (crisp) and app/apple-icon.png (iOS home screen).
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "vi_VN",
     siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
+    title: site.seoTitle,
     description: site.description,
     images: ["/images/hero_banner.png"],
   },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -48,7 +45,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi" className={beVietnam.variable} suppressHydrationWarning>
       <body className="font-sans">
-        <LiveReloader />
         <OrganizationJsonLd />
         <WebSiteJsonLd />
         <Header />

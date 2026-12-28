@@ -63,23 +63,25 @@ export default async function NewsPage() {
 
       <section className="bg-offwhite py-20">
         <div className="container-x">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className={articles.length === 1 ? "mx-auto max-w-2xl" : "grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3"}>
             {articles.map((article) => (
               <article
                 key={article.slug}
                 className="group flex flex-col overflow-hidden rounded-xl border border-grayline-200 bg-white transition-all hover:-translate-y-2 hover:border-navy-400 hover:shadow-lgnavy"
               >
-                <Link href={`/tin-tuc/${article.slug}`} className="block">
-                  <div className="relative h-[220px] w-full overflow-hidden border-b-[3px] border-orange-500">
-                    <Image
-                      src={article.image.src}
-                      alt={article.image.alt}
-                      fill
-                      sizes="(max-width:768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                </Link>
+                {article.image && (
+                  <Link href={`/tin-tuc/${article.slug}`} className="block">
+                    <div className="relative h-[220px] w-full overflow-hidden border-b-[3px] border-orange-500">
+                      <Image
+                        src={article.image.src}
+                        alt={article.image.alt}
+                        fill
+                        sizes="(max-width:768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  </Link>
+                )}
                 <div className="flex flex-1 flex-col p-6">
                   <div className="mb-2.5 flex items-center gap-3 text-[0.9rem] text-grayline-600">
                     <time dateTime={article.publishedAt} className="flex items-center gap-1.5">

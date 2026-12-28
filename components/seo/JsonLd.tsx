@@ -100,15 +100,13 @@ export function ProductJsonLd({ product }: { product: Product }) {
 
 export function ArticleJsonLd({ article }: { article: NewsArticle }) {
   const url = `${site.url}/tin-tuc/${article.slug}`;
-  const image = article.image.src.startsWith("http")
-    ? article.image.src
-    : `${site.url}${article.image.src}`;
+  const image = article.image && new URL(article.image.src, site.url).href;
   const data = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: article.title,
     description: article.excerpt,
-    image: [image],
+    ...(image ? { image: [image] } : {}),
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
     author: article.author

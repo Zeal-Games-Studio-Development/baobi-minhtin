@@ -19,7 +19,7 @@ export default function MachineryScroll() {
             <h2 className="mb-2 text-[clamp(1.8rem,3vw,2.8rem)] font-extrabold text-white">
               Hệ Thống Máy Móc &amp; Thiết Bị
             </h2>
-            <p className="text-white/55">Trang thiết bị tự động hóa tiên tiến nhập khẩu từ Đức &amp; Nhật Bản.</p>
+            <p className="text-white/55">Hệ thống trang thiết bị tự động hóa nhập khẩu phục vụ sản xuất bao bì.</p>
           </div>
         </Reveal>
 

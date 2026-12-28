@@ -6,15 +6,14 @@ import AboutSection from "@/components/home/AboutSection";
 import WhyUsBento from "@/components/home/WhyUsBento";
 import ProductsShowcase from "@/components/home/ProductsShowcase";
 import MachineryScroll from "@/components/home/MachineryScroll";
-import ProcessTimeline from "@/components/home/ProcessTimeline";
-import PartnersMarquee from "@/components/home/PartnersMarquee";
+import CapacityProcess from "@/components/home/CapacityProcess";
 import FaqAccordion from "@/components/home/FaqAccordion";
 import ContactMap from "@/components/home/ContactMap";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name} | ${site.tagline}`,
+    title: site.seoTitle,
     description: site.description,
     url: site.url,
     type: "website",
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.tagline}`,
+    title: site.seoTitle,
     description: site.description,
     images: [`${site.url}/images/hero_banner.png`],
   },
@@ -46,8 +45,7 @@ export default function HomePage() {
       <WhyUsBento />
       <ProductsShowcase />
       <MachineryScroll />
-      <ProcessTimeline />
-      <PartnersMarquee />
+      <CapacityProcess />
       <FaqAccordion />
       <ContactMap />
     </main>

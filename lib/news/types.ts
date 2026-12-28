@@ -13,7 +13,7 @@ export interface NewsArticle {
   /** Display date, e.g. "25/11/2026". */
   displayDate: string;
   tag: NewsTag;
-  image: NewsImage;
+  image?: NewsImage;
   images?: NewsImage[];
   excerpt: string;
   /** Plain-text body or HTML. We render `bodyHtml` if present. */

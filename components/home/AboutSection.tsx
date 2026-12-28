@@ -10,14 +10,11 @@ export default function AboutSection() {
 
       <div className="container-x">
         <div className="grid items-center gap-20 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal>
+          <Reveal className="hidden lg:block">
             <div className="relative">
-              <div className="relative h-[480px] w-full overflow-hidden rounded-lg shadow-lgnavy">
-                <Image src="/images/about_team.png" alt="Đội ngũ MTP" fill sizes="(max-width:1024px) 100vw, 55vw" className="object-cover" />
-              </div>
-              <div className="absolute -bottom-8 -right-8 hidden h-40 w-56 overflow-hidden rounded-md border-[5px] border-offwhite shadow-lgnavy md:block">
+              <div className="relative h-[380px] overflow-hidden rounded-lg shadow-lgnavy">
                 <div className="relative h-full w-full">
-                  <Image src="/images/factory.png" alt="Nhà máy" fill sizes="220px" className="object-cover" />
+                  <Image src="/images/factory.png" alt="Nhà máy" fill sizes="45vw" className="object-cover" />
                 </div>
               </div>
               <div className="absolute left-[-25px] top-8 hidden min-w-[120px] rounded-md border-2 border-white/10 bg-navy-700 px-5 py-5 text-center text-white shadow-navy md:block">
@@ -39,8 +36,8 @@ export default function AboutSection() {
                 bao bì toàn diện, cung ứng giải pháp đóng gói chuyên biệt cho đa lĩnh vực.
               </p>
               <p className="mb-4 text-grayline-600">
-                Quy mô xưởng 5.000m² đạt chuẩn ISO 9001:2015, kết hợp đội ngũ kỹ sư
-                dày dạn kinh nghiệm và dây chuyền nhập khẩu hiện đại nhất.
+                Nhà máy đạt tiêu chuẩn ISO 9001:2015, với đội ngũ kỹ sư
+                giàu kinh nghiệm và dây chuyền sản xuất nhập khẩu.
               </p>
               <div className="my-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FeaturePill icon={<CheckCircle2 size={18} />}>Giá Xưởng – Không Trung Gian</FeaturePill>

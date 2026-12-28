@@ -41,7 +41,7 @@ export default function WhyUsBento() {
           </Reveal>
 
           <WhyCard icon={<Cog size={22} />} title="Máy Móc Tân Tiến Nhập Khẩu" delay={100}>
-            Dây chuyền sản xuất hiện đại từ Đức và Nhật Bản, công suất hàng triệu đơn vị mỗi tháng.
+            Dây chuyền sản xuất hiện đại có công suất hàng triệu đơn vị mỗi tháng.
           </WhyCard>
           <WhyCard icon={<Paintbrush size={22} />} title="Thiết Kế 3D Miễn Phí" delay={150}>
             Đội ngũ thiết kế sáng tạo hỗ trợ tạo mẫu thực tế trước khi sản xuất hàng loạt.

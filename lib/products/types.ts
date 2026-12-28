@@ -1,4 +1,5 @@
 export type ProductCategory =
+  | "flexible-packaging"
   | "pe-film"
   | "carton"
   | "cod-box"
@@ -42,6 +43,7 @@ export interface Product {
 }
 
 export const CATEGORY_LABEL: Record<ProductCategory, string> = {
+  "flexible-packaging": "Bao bì mềm",
   "pe-film": "Màng PE / Nilon",
   carton: "Thùng Carton",
   "cod-box": "Hộp COD / Ship",

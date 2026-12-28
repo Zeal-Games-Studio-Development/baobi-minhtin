@@ -1,15 +1,18 @@
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://minhtinjsc.com";
+
 export const site = {
   name: "Minh Tín Plastics",
   shortName: "MTP",
   tagline: "Công ty cổ phần bao bì nhựa Minh Tín",
+  seoTitle: "Minh Tín Plastics | Sản xuất bao bì nhựa",
   description:
-    "Minh Tín Plastics (MTP) - Nhà sản xuất bao bì, thùng carton, túi giấy, màng nhựa PE hàng đầu cho doanh nghiệp B2B tại Việt Nam.",
-  url: "https://minhtinjsc.com",
+    "Minh Tín Plastics sản xuất bao bì nhựa cho doanh nghiệp. Tìm hiểu các dòng sản phẩm, năng lực sản xuất và liên hệ để được tư vấn theo nhu cầu đóng gói.",
+  url: siteUrl,
   email: "sales@minhtinjsc.com",
   contactEmail: "sales@minhtinjsc.com",
-  hotline: "0812 021 610",
-  hotlineHref: "tel:0812021610",
-  zaloHref: "https://zalo.me/0812021610",
+  hotline: "0913 944 095",
+  hotlineHref: "tel:0913944095",
+  zaloHref: "https://zalo.me/0913944095",
   messengerHref: "",
   factoryAddress: "34 Ấp 7B, xã Mỹ Yên, Tỉnh Tây Ninh, Việt Nam",
   factoryAddressFull: "34 Ấp 7B, xã Mỹ Yên, Tỉnh Tây Ninh, Việt Nam",
