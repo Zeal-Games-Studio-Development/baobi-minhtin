@@ -11,6 +11,7 @@
 
 /* ====================== DESIGN TOKENS ====================== */
 :root {
+  --font-be-vietnam: "Be Vietnam Pro";
   --navy-900: #0A1929;
   --navy-800: #0F2842;
   --navy-700: #1A3C5B;

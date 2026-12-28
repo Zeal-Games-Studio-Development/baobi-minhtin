@@ -1,0 +1,28 @@
+include /etc/nginx/upstreams.conf;
+
+server {
+    listen 80 default_server;
+    server_name _;
+    return 404;
+}
+
+server {
+    listen 80;
+    server_name ${WEB_HOST};
+
+    location / {
+        include /etc/nginx/proxy.conf;
+        proxy_pass http://web_app;
+    }
+}
+
+server {
+    listen 80;
+    server_name ${CMS_HOST};
+    client_max_body_size 25m;
+
+    location / {
+        include /etc/nginx/proxy.conf;
+        proxy_pass http://directus_app;
+    }
+}

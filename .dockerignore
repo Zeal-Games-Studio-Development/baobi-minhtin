@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+**/node_modules
+.next
+out
+.env*
+certs
+**/*.pem
+**/*.key
+*.log
+*.tsbuildinfo
+*.pdf

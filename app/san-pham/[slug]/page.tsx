@@ -9,12 +9,6 @@ import ProductDetailImages from "@/components/product/ProductDetailImages";
 import { ProductJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
-export async function generateStaticParams() {
-  const repo = getProductRepository();
-  const slugs = await repo.listSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
-
 export async function generateMetadata({
   params,
 }: {

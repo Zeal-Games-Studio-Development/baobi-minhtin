@@ -8,12 +8,6 @@ import { site } from "@/lib/site";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import ArticleImageCarousel from "@/components/news/ArticleImageCarousel";
 
-export async function generateStaticParams() {
-  const repo = getNewsRepository();
-  const slugs = await repo.listSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
-
 export async function generateMetadata({
   params,
 }: {

@@ -1,5 +1,3 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://minhtinjsc.com";
-
 export const site = {
   name: "Minh Tín Plastics",
   shortName: "MTP",
@@ -7,7 +5,9 @@ export const site = {
   seoTitle: "Minh Tín Plastics | Sản xuất bao bì nhựa",
   description:
     "Minh Tín Plastics sản xuất bao bì nhựa cho doanh nghiệp. Tìm hiểu các dòng sản phẩm, năng lực sản xuất và liên hệ để được tư vấn theo nhu cầu đóng gói.",
-  url: siteUrl,
+  get url() {
+    return (process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://minhtinjsc.com").replace(/\/$/, "");
+  },
   email: "sales@minhtinjsc.com",
   contactEmail: "sales@minhtinjsc.com",
   hotline: "0913 944 095",

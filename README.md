@@ -87,7 +87,7 @@ Tất cả SSG. SEO crawler không cần JS để đọc nội dung.
 - Dùng CDN: Font Awesome 6.4.0, AOS 2.3.1, Google Fonts (Be Vietnam Pro).
 - Ảnh ở `assets/images/` tham chiếu bằng path tương đối `../../assets/images/...`.
 
-### Sau khi migrate (phiên bản hiện tại)
+### Sau lần migrate sang Next.js
 
 - **Next.js 15 App Router + TypeScript + Tailwind CSS**.
 - Bỏ iframe shell — Next.js là shell luôn.
@@ -100,22 +100,7 @@ Tất cả SSG. SEO crawler không cần JS để đọc nội dung.
 
 ### Build output
 
-```
-Route (app)                                 Size  First Load JS
-┌ ○ /                                    6.57 kB         117 kB
-├ ○ /_not-found
-├ ○ /contact
-├ ○ /news
-├ ○ /products
-├ ● /products/[slug]                     1.03 kB         112 kB
-│   ├ /products/thung-carton-5-7-lop
-│   ├ /products/hop-cod-ship
-│   └ [+7 more paths]          ← 10 slugs total
-├ ○ /robots.txt
-└ ○ /sitemap.xml
-```
-
-Tất cả 19 route đều static (SSG) — host được trên bất kỳ static host nào (Vercel, Cloudflare Pages, Netlify, ...).
+Image chạy Next.js standalone. Các trang nội dung và sitemap đọc Directus lúc chạy.
 
 ---
 
@@ -130,13 +115,13 @@ baobi-minhtin/
 │   ├── not-found.tsx             # 404
 │   ├── sitemap.ts                # Dynamic sitemap (liệt kê cả product slugs)
 │   ├── robots.ts                 # robots.txt
-│   ├── products/
-│   │   ├── page.tsx              # Listing /products
-│   │   └── [slug]/page.tsx       # Detail /products/[slug] (SSG, JSON-LD Product)
-│   ├── news/
-│   │   ├── page.tsx              # Listing /news (đọc qua getNewsRepository)
-│   │   └── [slug]/page.tsx       # Detail /news/[slug] (SSG, JSON-LD NewsArticle)
-│   └── contact/page.tsx          # /contact (có form)
+│   ├── san-pham/
+│   │   ├── page.tsx              # Danh sách sản phẩm
+│   │   └── [slug]/page.tsx       # Chi tiết sản phẩm, JSON-LD Product
+│   ├── tin-tuc/
+│   │   ├── page.tsx              # Danh sách bài viết
+│   │   └── [slug]/page.tsx       # Chi tiết bài viết, JSON-LD NewsArticle
+│   └── lien-he/page.tsx          # Trang liên hệ
 │
 ├── components/
 │   ├── Reveal.tsx                # Thay AOS: IntersectionObserver + animation
@@ -201,8 +186,8 @@ baobi-minhtin/
 
 ### 3.1. Yêu cầu
 
-- **Node.js ≥ 18.18** (khuyến nghị 20 LTS).
-- npm hoặc pnpm hoặc yarn (mặc định project dùng npm, có `package-lock.json`).
+- Node.js 22 LTS.
+- pnpm 11.1.3 và lockfile `pnpm-lock.yaml`.
 - Editor: VS Code + extension Tailwind CSS IntelliSense + ESLint.
 
 ### 3.2. Chạy lần đầu
@@ -210,8 +195,8 @@ baobi-minhtin/
 ```bash
 git clone <repo>
 cd baobi-minhtin
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 # Mở http://localhost:3000
 ```
 
@@ -219,10 +204,10 @@ Các lệnh chính:
 
 | Lệnh            | Mục đích                                                   |
 |-----------------|------------------------------------------------------------|
-| `npm run dev`   | Dev server (hot reload) trên :3000                         |
-| `npm run build` | Build production (SSG) ra `.next/`                         |
-| `npm run start` | Chạy bản đã build (production local)                       |
-| `npm run lint`  | Chạy ESLint                                                |
+| `pnpm dev`   | Dev server (hot reload) trên :3000                         |
+| `pnpm build` | Build production (standalone) ra `.next/`                         |
+| `pnpm start` | Chạy bản đã build (production local)                       |
+| `pnpm exec tsc --noEmit`  | Kiểm tra TypeScript                                                |
 
 ### 3.3. Cách làm việc với codebase
 
@@ -259,7 +244,7 @@ Sửa file `data/products.ts`. Mỗi sản phẩm là 1 object theo interface `P
 }
 ```
 
-Sau khi sửa, rebuild (hoặc dev server tự reload). `generateStaticParams` và sitemap tự cập nhật.
+Sau khi sửa, rebuild (hoặc dev server tự reload). Sitemap đọc dữ liệu từ repository.
 
 #### Thêm/sửa bài viết tin tức (khi chưa có CMS)
 
@@ -351,143 +336,11 @@ Class component tái sử dụng (trong `app/globals.css` `@layer components`):
 - `.tag-label` — tag chữ nhỏ cam (dùng trên đầu mỗi section).
 - `.btn`, `.btn-primary`, `.btn-outline`, `.btn-ghost` — nút bấm.
 
-### 3.5. Cắm CMS / API backend (bước quan trọng!)
+### 3.5. Nội dung trong Directus
 
-Cả **Products** và **News** đều dùng repository pattern — sẵn sàng cắm CMS hoặc REST API. Quy trình giống hệt nhau, chỉ thay namespace.
+Sản phẩm và tin tức được quản lý trong Directus Studio. Website dùng token chỉ đọc và lấy các mục đã xuất bản cho trang chủ, danh sách, trang chi tiết và sitemap. Khi chạy local với cả `DIRECTUS_URL` và `DIRECTUS_READ_TOKEN` để trống, website dùng seed trong `data/`.
 
-#### 3.5.1. SEO tự động — không phải làm gì
-
-Các thứ sau đã tự xử lý qua repository, **bạn không cần code lại** khi swap CMS:
-
-- `generateStaticParams` đọc `repo.listSlugs()` → build sinh đủ trang.
-- `generateMetadata` đọc `repo.getBySlug()` → set `<title>`, `<meta description>`, OG image, canonical.
-- `app/sitemap.ts` đọc cả 2 repository → tự liệt kê URL mới khi CMS có item mới.
-- JSON-LD components (`<ProductJsonLd>`, `<ArticleJsonLd>`) chỉ cần object đúng interface — bất kể nguồn từ đâu.
-
-→ **Cắm CMS = chỉ thay file `*-repository.ts`, các pages giữ nguyên.**
-
-#### 3.5.2. Ví dụ cắm REST API thuần (đợi backend của bạn)
-
-Tạo `lib/products/api-repository.ts`:
-
-```ts
-import type { Product, ProductCategory } from "./types";
-import type { ProductRepository } from "./repository";
-
-const BASE = process.env.API_URL!; // ví dụ https://api.minhtin.com
-
-export class ApiProductRepository implements ProductRepository {
-  async list(filter?: { category?: ProductCategory; featured?: boolean }) {
-    const qs = new URLSearchParams();
-    if (filter?.category) qs.set("category", filter.category);
-    if (filter?.featured) qs.set("featured", "true");
-    const res = await fetch(`${BASE}/products?${qs}`, {
-      next: { revalidate: 3600, tags: ["products"] }, // ISR 1h + tag để revalidate on-demand
-    });
-    if (!res.ok) throw new Error(`API ${res.status}`);
-    return res.json();
-  }
-  async getBySlug(slug: string) {
-    const res = await fetch(`${BASE}/products/${slug}`, {
-      next: { revalidate: 3600, tags: [`product:${slug}`] },
-    });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error(`API ${res.status}`);
-    return res.json();
-  }
-  async listSlugs() {
-    const res = await fetch(`${BASE}/products/slugs`, { next: { revalidate: 600 } });
-    return res.json();
-  }
-  async listCategories() {
-    const res = await fetch(`${BASE}/products/categories`, { next: { revalidate: 3600 } });
-    return res.json();
-  }
-}
-```
-
-Đổi `lib/products/repository.ts`:
-```ts
-export function getProductRepository(): ProductRepository {
-  if (instance) return instance;
-  if (process.env.API_URL) {
-    const { ApiProductRepository } = require("./api-repository");
-    instance = new ApiProductRepository();
-  } else {
-    const { LocalProductRepository } = require("./local-repository");
-    instance = new LocalProductRepository();
-  }
-  return instance;
-}
-```
-
-Tạo `.env.local`:
-```
-API_URL=https://api.minhtin.com
-```
-
-**Tương tự cho News:** tạo `lib/news/api-repository.ts` + đổi `lib/news/repository.ts`.
-
-#### 3.5.3. Ví dụ cắm Sanity CMS
-
-Cài SDK CMS:
-```bash
-npm install @sanity/client
-```
-
-Tạo `lib/products/sanity-repository.ts`:
-```ts
-import { createClient } from "@sanity/client";
-import type { Product, ProductCategory } from "./types";
-import type { ProductRepository } from "./repository";
-
-const client = createClient({
-  projectId: process.env.SANITY_PROJECT_ID!,
-  dataset: "production",
-  apiVersion: "2024-01-01",
-  useCdn: true,
-});
-
-export class SanityProductRepository implements ProductRepository {
-  async list(filter?: { category?: ProductCategory; featured?: boolean }) {
-    const q = `*[_type == "product"${filter?.featured ? " && featured == true" : ""}] | order(listingOrder asc)`;
-    return client.fetch<Product[]>(q);
-  }
-  async getBySlug(slug: string) {
-    return client.fetch<Product | null>(
-      `*[_type == "product" && slug.current == $slug][0]`,
-      { slug },
-    );
-  }
-  async listSlugs() {
-    return client.fetch<string[]>(`*[_type == "product"].slug.current`);
-  }
-  async listCategories() {
-    return client.fetch<ProductCategory[]>(`array::unique(*[_type == "product"].category)`);
-  }
-}
-```
-
-**Bước 3.** Đổi 1 dòng trong `lib/products/repository.ts`:
-```ts
-export function getProductRepository(): ProductRepository {
-  if (instance) return instance;
-  const { SanityProductRepository } = require("./sanity-repository");
-  instance = new SanityProductRepository();
-  return instance;
-}
-```
-
-**Bước 4.** (Optional) Xoá `data/products.ts` và `lib/products/local-repository.ts`.
-
-**Bước 5.** Set env vars trong `.env.local`:
-```
-SANITY_PROJECT_ID=xxxxxx
-```
-
-Xong. Page, sitemap, generateStaticParams, component không đổi 1 chữ — vì mọi chỗ đều gọi qua `getProductRepository()` + `ProductRepository` interface.
-
-Cách này áp dụng tương tự cho Payload, Strapi, Directus, Contentful, Sanity, Prismic, v.v.
+Mỗi mục có một slug duy nhất trong collection. Giữ slug khi sửa nội dung để các liên kết cũ tiếp tục hoạt động. Ảnh có thể tham chiếu tới `public/images` hoặc URL công khai. Cấp quyền đọc cho đúng thư mục ảnh nếu dùng link từ Directus File Library.
 
 ### 3.5.4. SEO & Structured Data (JSON-LD)
 
@@ -516,28 +369,61 @@ File `components/seo/JsonLd.tsx` export 5 component server-side (render thành `
 
 Pattern: thêm function mới vào `components/seo/JsonLd.tsx`, dùng `JsonLdScript` helper có sẵn.
 
-### 3.6. Deploy
+### 3.6. Deploy bằng Docker Compose
 
-#### Vercel (khuyến nghị — 0 cấu hình)
+Cần Docker Engine và Docker Compose. Máy chạy lệnh khởi tạo CMS cần Node.js 22 và pnpm 11.1.3. Có thể chạy `docker build -t baobi-minhtin:local .` độc lập với Directus và bí mật triển khai. Lệnh Compose cần các biến bên dưới để đọc cấu hình dịch vụ.
+
+#### Cấu hình biến
+
+Dùng [mẫu biến](.env.example) làm danh sách để cấu hình từng biến qua shell hoặc hệ thống quản lý bí mật. Đặt giá trị riêng cho mật khẩu PostgreSQL, mật khẩu quản trị, secret Directus và token đọc. Compose nhận từng biến qua `environment:`. Với PowerShell, đặt biến bằng `$env:TEN_BIEN = 'gia-tri'`; với Bash, dùng `export TEN_BIEN='gia-tri'`. Bật `COMPOSE_DISABLE_ENV_FILE=1` để Compose bỏ qua tệp `.env` mặc định.
+
+Khi chạy local, mặc định web ở <http://web.localhost> và Studio ở <http://cms.localhost/admin>. Nếu hệ điều hành không phân giải hai tên này, thêm `127.0.0.1 web.localhost cms.localhost` vào file hosts để Node.js truy cập được CMS. Nếu chọn cổng HTTP khác, thêm cổng vào `SITE_URL` và `DIRECTUS_PUBLIC_URL`.
+
+#### Chạy HTTP local
+
 ```bash
-npm i -g vercel
-vercel
+docker compose -f compose.yaml -f compose.local.yaml build web
+docker compose -f compose.yaml -f compose.local.yaml up -d --wait --no-build
+pnpm install --frozen-lockfile
+pnpm cms:init
 ```
 
-#### Cloudflare Pages / Netlify (static)
-Thêm vào `next.config.mjs`:
-```js
-const nextConfig = { output: "export", images: { unoptimized: true }, ... };
-```
-Build ra `out/`, upload thư mục đó.
+Nếu chuyển một project đang chạy production sang HTTP local, dừng connector trước bằng `docker compose stop cloudflared`. Dùng lại cùng project để giữ dữ liệu PostgreSQL và file upload.
 
-Lưu ý `output: "export"` thì `next/image` optimizer mất (phải set `unoptimized: true`) và không dùng được ISR / server actions.
+Sau khi Compose khởi động, lệnh `pnpm cms:init` đăng nhập bằng tài khoản quản trị, tạo hai collection và cấp quyền cho tài khoản đọc. Seed nhập 10 sản phẩm và 2 bài viết. Chạy lại sẽ bổ sung slug còn thiếu và giữ dữ liệu đã chỉnh trong Studio. Dùng trạng thái `published` để hiển thị nội dung lên web. Các field JSON chứa mảng ảnh, thông số và nút liên hệ theo cấu trúc trong các kiểu TypeScript. Có thể dùng URL ảnh HTTPS hoặc đường dẫn tĩnh của website, ví dụ `/images/hero_banner.png`.
 
-#### Self-host (VPS)
+Stack ghim Directus 11.17.4 cho chính sách đọc theo trạng thái. Khi nâng cấp lên Directus 12, kiểm tra license có hỗ trợ custom permission rules trước khi chuyển dữ liệu. [Directus self-hosting](https://directus.com/docs/self-hosting/overview)
+
+Để dùng GHCR khi test local, đặt `WEB_IMAGE` thành `ghcr.io/zeal-games-studio-development/baobi-minhtin:v1.2.3` rồi chạy:
+
 ```bash
-npm run build
-npm run start    # :3000 — dùng pm2 hoặc systemd để chạy nền
+docker compose -f compose.yaml -f compose.local.yaml pull
+docker compose -f compose.yaml -f compose.local.yaml up -d --wait --no-build
 ```
+
+Package GHCR riêng tư yêu cầu đăng nhập trước khi pull. GitHub Actions publish khi push tag số như `v1.2.3`. Tag dài có dạng `v1.2.3-<commit-sha>-<run-id>.<run-attempt>`. `latest` trỏ tới image được push với tag đó gần nhất. Có thể ghim tag dài trong `WEB_IMAGE` để truy vết hoặc quay lại đúng build cũ.
+
+#### Production qua Cloudflare Tunnel
+
+Trong Cloudflare Dashboard, vào **Networking → Tunnels** và tạo tunnel `baobi-minhtin`. Lưu connector token vào biến `CLOUDFLARE_TUNNEL_TOKEN` trong shell hoặc `.env` local được Git bỏ qua. Nếu dùng `.env`, đặt `COMPOSE_DISABLE_ENV_FILE=0` để Compose đọc các giá trị. [Thiết lập Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/)
+
+Đặt `WEB_HOST=minhtinjsc.com`, `CMS_HOST=cms.minhtinjsc.com`, `SITE_URL=https://minhtinjsc.com` và `DIRECTUS_PUBLIC_URL=https://cms.minhtinjsc.com`. Sau khi build hoặc pull web image, chạy trên cùng project Compose để dùng lại dữ liệu:
+
+```bash
+docker compose up -d --wait --no-build
+docker compose logs --tail=30 cloudflared
+```
+
+Tunnel đi ra Cloudflare qua TCP `7844`. Nginx nhận HTTP trong mạng Docker và Cloudflare phục vụ HTTPS cho khách truy cập. Docker không publish cổng `80/443` trong chế độ này và Nginx không cần chứng chỉ origin.
+
+Khi Dashboard báo connector **Healthy**, lưu bản ghi DNS cũ để có thể khôi phục. Trong tab **Routes**, thêm hai **Published application routes** sau và thay các bản ghi DNS origin trùng tên bằng bản ghi proxied của Tunnel. [Định tuyến Tunnel](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
+| Hostname | Service | HTTP Host Header |
+|---|---|---|
+| `minhtinjsc.com` | `http://nginx:80` | `minhtinjsc.com` |
+| `cms.minhtinjsc.com` | `http://nginx:80` | `cms.minhtinjsc.com` |
+
+Đặt bản ghi `www` là CNAME **Proxied** trỏ đến `minhtinjsc.com`. Trong **Rules → Redirect Rules**, chuyển `www.minhtinjsc.com` về `https://minhtinjsc.com` bằng `308`, giữ đường dẫn và query string. Với hai hostname còn lại, bật chuyển HTTP sang HTTPS ở Cloudflare. Kiểm tra trang chủ, tin tức, đăng nhập Studio và redirect `www` sau khi đổi DNS. Studio tiếp tục dùng đăng nhập Directus. [Quy tắc chuyển hướng](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/settings/)
 
 ### 3.7. Checklist khi thêm section mới ở home
 
@@ -560,7 +446,7 @@ npm run start    # :3000 — dùng pm2 hoặc systemd để chạy nền
 
 | Vấn đề                                    | Giải pháp                                                       |
 |-------------------------------------------|-----------------------------------------------------------------|
-| Build fail do type error                  | `npm run lint` + fix từng file; đừng bao giờ `any`              |
+| Build fail do type error                  | `pnpm exec tsc --noEmit` + fix từng file; đừng bao giờ `any`              |
 | Ảnh không load                            | Kiểm tra path bắt đầu bằng `/images/...` (không có `/public`)   |
 | Mega menu bị cắt                          | Kiểm tra `overflow` ở container cha (header + main đều tránh)   |
 | Hero slider không tự rotate               | DevTools console check lỗi, đảm bảo file có `"use client"`      |
@@ -572,11 +458,11 @@ npm run start    # :3000 — dùng pm2 hoặc systemd để chạy nền
 
 ## 4. Checklist bảo trì định kỳ
 
-- [ ] Update dependencies: `npm outdated` + `npm update`, chạy lại `npm run build` để verify.
+- [ ] Update dependencies: `pnpm outdated` + `pnpm update`, chạy lại `pnpm build` để verify.
 - [ ] Kiểm tra broken links trong `data/products.ts` (đảm bảo `images.src` tồn tại trong `public/images/`).
 - [ ] Cập nhật `lib/site.ts` nếu công ty đổi địa chỉ, hotline, email.
 - [ ] Cập nhật `copyright © 2026` trong `components/layout/Footer.tsx`.
-- [ ] Khi có CMS: tắt cache sitemap (Next mặc định revalidate mỗi build).
+- [ ] Sao lưu PostgreSQL và file upload Directus trước khi nâng cấp.
 
 ---
 
@@ -584,7 +470,7 @@ npm run start    # :3000 — dùng pm2 hoặc systemd để chạy nền
 
 | Lib                 | Mục đích                                 |
 |---------------------|------------------------------------------|
-| next 15             | Framework, App Router, SSG               |
+| next 15             | Framework, App Router, standalone               |
 | react 19            | UI runtime                               |
 | typescript 5        | Type safety                              |
 | tailwindcss 3.4     | Utility CSS                              |

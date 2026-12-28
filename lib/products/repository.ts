@@ -1,4 +1,6 @@
 import type { Product, ProductCategory } from "./types";
+import { directusConfigured, DirectusProductRepository } from "@/lib/directus";
+import { LocalProductRepository } from "./local-repository";
 
 export interface ProductRepository {
   list(filter?: {
@@ -14,15 +16,8 @@ export interface ProductRepository {
 
 let instance: ProductRepository | null = null;
 
-/**
- * Returns the active ProductRepository. Data comes from local seed files;
- * pages and components only go through this function.
- */
 export function getProductRepository(): ProductRepository {
-  if (instance) return instance;
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { LocalProductRepository } = require("./local-repository") as typeof import("./local-repository");
-  instance = new LocalProductRepository();
+  instance ??= directusConfigured() ? new DirectusProductRepository() : new LocalProductRepository();
   return instance;
 }
 

@@ -1,4 +1,6 @@
 import type { NewsArticle, NewsTag } from "./types";
+import { directusConfigured, DirectusNewsRepository } from "@/lib/directus";
+import { LocalNewsRepository } from "./local-repository";
 
 export interface NewsRepository {
   list(filter?: { tag?: NewsTag; limit?: number }): Promise<NewsArticle[]>;
@@ -9,14 +11,8 @@ export interface NewsRepository {
 
 let instance: NewsRepository | null = null;
 
-/**
- * Returns the active NewsRepository. Data comes from local seed files.
- */
 export function getNewsRepository(): NewsRepository {
-  if (instance) return instance;
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { LocalNewsRepository } = require("./local-repository") as typeof import("./local-repository");
-  instance = new LocalNewsRepository();
+  instance ??= directusConfigured() ? new DirectusNewsRepository() : new LocalNewsRepository();
   return instance;
 }
 
