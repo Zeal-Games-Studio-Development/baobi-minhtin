@@ -1,5 +1,9 @@
 include /etc/nginx/upstreams.conf;
 
+map $scheme $forwarded_proto {
+    default ${NGINX_FORWARDED_PROTO};
+}
+
 server {
     listen 80 default_server;
     server_name _;

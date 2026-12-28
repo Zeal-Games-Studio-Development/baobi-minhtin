@@ -340,7 +340,11 @@ Class component tái sử dụng (trong `app/globals.css` `@layer components`):
 
 Sản phẩm và tin tức được quản lý trong Directus Studio. Website dùng token chỉ đọc và lấy các mục đã xuất bản cho trang chủ, danh sách, trang chi tiết và sitemap. Khi chạy local với cả `DIRECTUS_URL` và `DIRECTUS_READ_TOKEN` để trống, website dùng seed trong `data/`.
 
-Mỗi mục có một slug duy nhất trong collection. Giữ slug khi sửa nội dung để các liên kết cũ tiếp tục hoạt động. Ảnh có thể tham chiếu tới `public/images` hoặc URL công khai. Cấp quyền đọc cho đúng thư mục ảnh nếu dùng link từ Directus File Library.
+Mỗi mục có một slug duy nhất trong collection. Giữ slug khi sửa nội dung để các liên kết cũ tiếp tục hoạt động.
+
+Trong Studio, mở mục tin tức hoặc sản phẩm, tìm trường **Ảnh từ thư viện** rồi thêm dòng ảnh. Chọn ảnh đã có trong File Library hoặc tải ảnh mới, chọn loại ảnh và điền mô tả thay thế. Kéo các dòng để đổi thứ tự. Với tin tức, dòng **Ảnh bìa** đầu tiên là ảnh trên danh sách và đầu bài viết, còn các dòng **Bộ ảnh** vào carousel. Với sản phẩm, ảnh đầu của **Bộ ảnh** là ảnh đại diện và **Ảnh chi tiết** hiển thị ở phần riêng.
+
+`pnpm cms:init` tạo quan hệ ảnh và chuyển các ảnh cũ có sẵn trong `public/images` lên thư mục **Ảnh website** của Directus. Với CMS đang có dữ liệu, dùng `pnpm cms:init --media-only` để chuyển ảnh của các mục hiện có mà không nhập lại nội dung mẫu. Các URL cũ bên ngoài vẫn hiển thị cho tới khi được thay bằng ảnh từ thư viện. Web phục vụ ảnh liên kết với nội dung đã xuất bản qua `/media/<id>`, dùng token ở phía server để đọc file trong Directus.
 
 ### 3.5.4. SEO & Structured Data (JSON-LD)
 
@@ -390,7 +394,7 @@ pnpm cms:init
 
 Nếu chuyển một project đang chạy production sang HTTP local, dừng connector trước bằng `docker compose stop cloudflared`. Dùng lại cùng project để giữ dữ liệu PostgreSQL và file upload.
 
-Sau khi Compose khởi động, lệnh `pnpm cms:init` đăng nhập bằng tài khoản quản trị, tạo hai collection và cấp quyền cho tài khoản đọc. Seed nhập 10 sản phẩm và 2 bài viết. Chạy lại sẽ bổ sung slug còn thiếu và giữ dữ liệu đã chỉnh trong Studio. Dùng trạng thái `published` để hiển thị nội dung lên web. Các field JSON chứa mảng ảnh, thông số và nút liên hệ theo cấu trúc trong các kiểu TypeScript. Có thể dùng URL ảnh HTTPS hoặc đường dẫn tĩnh của website, ví dụ `/images/hero_banner.png`.
+Sau khi Compose khởi động, lệnh `pnpm cms:init` đăng nhập bằng tài khoản quản trị, tạo collection và cấp quyền cho tài khoản đọc. Seed nhập 10 sản phẩm và 2 bài viết. Chạy lại sẽ bổ sung slug còn thiếu và giữ dữ liệu đã chỉnh trong Studio. Dùng trạng thái `published` để hiển thị nội dung lên web.
 
 Stack ghim Directus 11.17.4 cho chính sách đọc theo trạng thái. Khi nâng cấp lên Directus 12, kiểm tra license có hỗ trợ custom permission rules trước khi chuyển dữ liệu. [Directus self-hosting](https://directus.com/docs/self-hosting/overview)
 

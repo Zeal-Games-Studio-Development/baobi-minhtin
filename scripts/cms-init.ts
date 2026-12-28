@@ -1,6 +1,8 @@
 import { products } from "@/data/products";
 import { news } from "@/data/news";
 import { CATEGORY_LABEL } from "@/lib/products/types";
+import { mediaCollections, supportedImageTypes } from "@/lib/directus-media";
+import { migrateBundledMedia, setupMedia } from "./cms-media";
 
 function requiredEnv(name: string) {
   const value = process.env[name];
@@ -11,6 +13,7 @@ function requiredEnv(name: string) {
 const baseUrl = requiredEnv("DIRECTUS_PUBLIC_URL").replace(/\/$/, "");
 const readerEmail = "directus-web-reader@minhtinjsc.com";
 const policyName = "Minh Tín website reader";
+const mediaOnly = process.argv.includes("--media-only");
 
 type FieldType = "string" | "text" | "json" | "boolean" | "integer" | "date" | "timestamp";
 type Item = { id: number; slug: string };
@@ -102,13 +105,14 @@ function query(path: string, params: Record<string, string>) {
 
 async function request<T>(path: string, options: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
   const { method = "GET", body, token } = options;
+  const multipart = body instanceof FormData;
   const response = await fetch(baseUrl + path, {
     method,
     headers: {
       ...(token && { Authorization: "Bearer " + token }),
-      ...(body !== undefined && { "Content-Type": "application/json" }),
+      ...(body !== undefined && !multipart && { "Content-Type": "application/json" }),
     },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined || multipart ? body : JSON.stringify(body),
     signal: AbortSignal.timeout(30000),
   });
   if (!response.ok) {
@@ -154,6 +158,7 @@ async function main() {
       }
     }
 
+    if (mediaOnly) continue;
     let inserted = 0;
     for (const entry of collection.entries) {
       const path = "/items/" + collection.name;
@@ -164,6 +169,9 @@ async function main() {
     }
     console.log(collection.name + ": imported " + inserted + " of " + collection.entries.length);
   }
+
+  const mediaFolder = await setupMedia({ read, create, update });
+  await migrateBundledMedia({ read, create, update }, mediaFolder);
 
   const policies = await read<{ id: string; app_access: boolean; admin_access: boolean }[]>(
     query("/policies", { "filter[name][_eq]": policyName, fields: "id,app_access,admin_access", limit: "2" }),
@@ -178,22 +186,35 @@ async function main() {
   const permissions = await read<Permission[]>(query("/permissions", {
     "filter[policy][_eq]": policy.id, fields: "id,action,collection", limit: "-1",
   }));
-  if (permissions.some((permission) =>
-    permission.action !== "read" || !collections.some(({ name }) => name === permission.collection)
-  )) {
-    throw new Error("The website reader policy has permissions outside products and news");
-  }
-  for (const collection of collections) {
-    const matches = permissions.filter(({ collection: name }) => name === collection.name);
-    if (matches.length > 1) throw new Error("Duplicate website reader permissions for " + collection.name);
-    const rule = {
+  const readerRules = [
+    ...collections.map(({ name, fields }) => ({
+      collection: name,
       permissions: { status: { _eq: "published" } },
-      fields: ["id", ...collection.fields.map(({ field }) => field)],
-    };
+      fields: ["id", "media", "mediaManaged", ...fields.map(({ field }) => field)],
+    })),
+    ...Object.values(mediaCollections).map(({ collection }) => ({
+      collection,
+      permissions: { parent: { status: { _eq: "published" } } },
+      fields: ["id", "file", "kind", "alt", "sort"],
+    })),
+    {
+      collection: "directus_files",
+      permissions: { type: { _in: [...supportedImageTypes] } },
+      fields: ["id", "type"],
+    },
+  ];
+  if (permissions.some((permission) =>
+    permission.action !== "read" || !readerRules.some(({ collection }) => collection === permission.collection)
+  )) {
+    throw new Error("The website reader policy has unexpected permissions");
+  }
+  for (const { collection, ...rule } of readerRules) {
+    const matches = permissions.filter((permission) => permission.collection === collection);
+    if (matches.length > 1) throw new Error("Duplicate website reader permissions for " + collection);
     if (matches[0]) {
       await update("/permissions/" + matches[0].id, rule);
     } else {
-      await create("/permissions", { policy: policy.id, collection: collection.name, action: "read", ...rule });
+      await create("/permissions", { policy: policy.id, collection, action: "read", ...rule });
     }
   }
 
@@ -210,7 +231,7 @@ async function main() {
   }
 
   for (const collection of collections) {
-    await request("/items/" + collection.name + "?fields=id&limit=1", { token: readerToken });
+    await request("/items/" + collection.name + "?fields=id,media.file&limit=1", { token: readerToken });
   }
   console.log("Directus website reader verified");
 }

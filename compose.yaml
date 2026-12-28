@@ -66,11 +66,12 @@ services:
     environment:
       WEB_HOST: ${WEB_HOST:-web.localhost}
       CMS_HOST: ${CMS_HOST:-cms.localhost}
-      NGINX_ENVSUBST_FILTER: '^(WEB_HOST|CMS_HOST)$'
+      NGINX_FORWARDED_PROTO: https
+      NGINX_ENVSUBST_FILTER: '^(WEB_HOST|CMS_HOST|NGINX_FORWARDED_PROTO)$'
     networks: [default, tunnel]
     volumes:
       - ./docker/nginx/http.conf.template:/etc/nginx/templates/default.conf.template:ro
-      - ./docker/nginx/proxy-tunnel.conf:/etc/nginx/proxy.conf:ro
+      - ./docker/nginx/proxy.conf:/etc/nginx/proxy.conf:ro
       - ./docker/nginx/upstreams.conf:/etc/nginx/upstreams.conf:ro
     depends_on:
       web:
