@@ -17,7 +17,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const repo = getProductRepository();
   const product = await repo.getBySlug(slug);
-  if (!product) return { title: "Không tìm thấy sản phẩm" };
+  if (!product) return { title: "Không tìm thấy sản phẩm", robots: { index: false } };
 
   const title = product.seo?.title ?? product.name;
   const description =

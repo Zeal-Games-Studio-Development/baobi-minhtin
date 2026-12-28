@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const repo = getNewsRepository();
   const article = await repo.getBySlug(slug);
-  if (!article) return { title: "Không tìm thấy bài viết" };
+  if (!article) return { title: "Không tìm thấy bài viết", robots: { index: false } };
 
   const title = article.seo?.title ?? article.title;
   const description = article.seo?.description ?? article.excerpt;

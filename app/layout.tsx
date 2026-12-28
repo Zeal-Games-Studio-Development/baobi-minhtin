@@ -32,7 +32,6 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/images/hero_banner.png"],
   },
-  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
