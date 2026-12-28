@@ -65,7 +65,7 @@ const film: Product = {
   category: "pe-film",
   categoryLabel: "Minh Tín trực tiếp sản xuất",
   shortDescription: "Màng dạng cuộn, trong suốt, không in, phục vụ gia công bao bì mềm.",
-  longDescription: "Minh Tín sản xuất màng LLDPE thổi 3 lớp ABC trên dây chuyền Rajoo. Màng có thể dùng làm lớp hàn dán hoặc một lớp trong cấu trúc bao bì mềm sau khi gia công hoặc ghép.",
+  longDescriptionHtml: "<p>Minh Tín sản xuất màng LLDPE thổi 3 lớp ABC trên dây chuyền Rajoo. Màng có thể dùng làm lớp hàn dán hoặc một lớp trong cấu trúc bao bì mềm sau khi gia công hoặc ghép.</p>",
   priceLabel: "Liên hệ báo giá",
   images: [{ src: "/images/process/thanh-pham-cuon-mang-lldpe.jpg", alt: "Cuộn màng LLDPE thành phẩm đã đóng gói và dán tem" }],
   specs: [

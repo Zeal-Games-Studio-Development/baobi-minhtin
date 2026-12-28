@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import type { Product } from "@/lib/products/types";
+import { productDescriptionText } from "@/lib/products/description";
 import type { NewsArticle } from "@/lib/news/types";
 
 /**
@@ -67,7 +68,7 @@ export function ProductJsonLd({ product }: { product: Product }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    description: product.longDescription ?? product.shortDescription,
+    description: productDescriptionText(product),
     image: images,
     sku: product.slug,
     category: product.categoryLabel,

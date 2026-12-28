@@ -1,3 +1,5 @@
+import type { SeoOverrides } from "@/lib/seo";
+
 export type NewsTag = "Vận Hành" | "Sản Phẩm" | "Hoạt Động" | "Sự Kiện" | "Công Nghệ";
 
 export interface NewsImage {
@@ -5,7 +7,7 @@ export interface NewsImage {
   alt: string;
 }
 
-export interface NewsArticle {
+export interface NewsArticle extends SeoOverrides {
   slug: string;
   title: string;
   /** ISO date string, e.g. "2026-11-25". Use this for `<time datetime>` & schema.org. */
@@ -21,10 +23,6 @@ export interface NewsArticle {
   author?: {
     name: string;
     role?: string;
-  };
-  seo?: {
-    title?: string;
-    description?: string;
   };
   listingOrder?: number;
 }

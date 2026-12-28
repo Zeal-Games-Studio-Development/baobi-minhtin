@@ -232,8 +232,7 @@ Sửa file `data/products.ts`. Mỗi sản phẩm là 1 object theo interface `P
   category: "pe-film" | "carton" | "cod-box" | "paper-bag" | "other",
   categoryLabel: "Màng PE / Nilon",
   shortDescription: "...",      // hiển thị trên card
-  longDescription: "...",       // đoạn văn dưới giá
-  longDescriptionHtml: "...",   // optional, HTML rich cho section "Chi tiết"
+  longDescriptionHtml: "...",   // Mô tả chi tiết dạng rich text
   priceLabel: "Liên Hệ Báo Giá Xưởng",
   images: [{ src: "/images/xxx.png", alt: "..." }],
   specs: [{ label: "...", value: "..." }, ...],
@@ -347,6 +346,8 @@ Trong Studio, mở mục tin tức hoặc sản phẩm, tìm trường **Ảnh t
 `pnpm cms:init` tạo quan hệ ảnh và chuyển các ảnh cũ có sẵn trong `public/images` lên thư mục **Ảnh website** của Directus. Với CMS đang có dữ liệu, dùng `pnpm cms:init --media-only` để chuyển ảnh của các mục hiện có mà không nhập lại nội dung mẫu. Các URL cũ bên ngoài vẫn hiển thị cho tới khi được thay bằng ảnh từ thư viện. Web phục vụ ảnh liên kết với nội dung đã xuất bản qua `/media/<id>`, dùng token ở phía server để đọc file trong Directus.
 
 ### 3.5.4. SEO & Structured Data (JSON-LD)
+
+Trong mục **Tin tức** và **Sản phẩm** của Directus, nhập **SEO Title** và **SEO Description** nếu muốn dùng nội dung riêng cho metadata hoặc bản xem trước khi chia sẻ. Hai ô nằm ngay dưới trường nội dung tương ứng. Tin tức dùng tiêu đề và đoạn tóm tắt khi để trống. Sản phẩm dùng tên và phần văn bản của **Long Description HTML**, hoặc mô tả ngắn nếu chưa nhập mô tả chi tiết. Chạy `pnpm cms:init --skip-seed` để nâng cấp CMS hiện có, chuyển SEO JSON cũ sang hai ô mới và chuyển mô tả dài dạng văn bản sang rich text.
 
 File `components/seo/JsonLd.tsx` export 5 component server-side (render thành `<script type="application/ld+json">`):
 

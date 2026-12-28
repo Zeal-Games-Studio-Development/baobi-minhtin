@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, Tag, ArrowLeft, User } from "lucide-react";
 import { getNewsRepository } from "@/lib/news";
+import { getSeo } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import ArticleImageCarousel from "@/components/news/ArticleImageCarousel";
@@ -18,8 +19,7 @@ export async function generateMetadata({
   const article = await repo.getBySlug(slug);
   if (!article) return { title: "Không tìm thấy bài viết", robots: { index: false } };
 
-  const title = article.seo?.title ?? article.title;
-  const description = article.seo?.description ?? article.excerpt;
+  const { title, description } = getSeo(article, article.title, article.excerpt);
   const url = `${site.url}/tin-tuc/${article.slug}`;
   const cover = article.image;
   const ogImage = cover && new URL(cover.src, site.url).href;

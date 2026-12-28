@@ -11,6 +11,9 @@ importers:
       '@fontsource/be-vietnam-pro':
         specifier: 6.0.1
         version: 6.0.1
+      htmlparser2:
+        specifier: 12.0.0
+        version: 12.0.0
       lucide-react:
         specifier: ^0.460.0
         version: 0.460.0(react@19.2.5)

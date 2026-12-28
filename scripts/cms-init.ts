@@ -1,6 +1,8 @@
 import { products } from "@/data/products";
 import { news } from "@/data/news";
 import { CATEGORY_LABEL } from "@/lib/products/types";
+import { plainDescriptionToHtml } from "@/lib/products/description";
+import { nonBlankSeoText, type SeoOverrides } from "@/lib/seo";
 import { mediaCollections, supportedImageTypes } from "@/lib/directus-media";
 import { migrateBundledMedia, setupMedia } from "./cms-media";
 
@@ -13,7 +15,7 @@ function requiredEnv(name: string) {
 const baseUrl = requiredEnv("DIRECTUS_PUBLIC_URL").replace(/\/$/, "");
 const readerEmail = "directus-web-reader@minhtinjsc.com";
 const policyName = "Minh Tín website reader";
-const mediaOnly = process.argv.includes("--media-only");
+const skipSeed = process.argv.includes("--skip-seed") || process.argv.includes("--media-only");
 
 type FieldType = "string" | "text" | "json" | "boolean" | "integer" | "date" | "timestamp";
 type Item = { id: number; slug: string };
@@ -46,11 +48,29 @@ function choices(values: string[]) {
   return values.map((value) => ({ text: value, value }));
 }
 
+function seoField(name: "seoTitle" | "seoDescription", type: "string" | "text", label: string) {
+  const definition = field(name, type);
+  return {
+    ...definition,
+    meta: {
+      ...definition.meta,
+      width: "full",
+      translations: ["en-US", "vi-VN"].map((language) => ({ language, translation: label })),
+    },
+  };
+}
+
 const sharedFields = [
   field("slug", "string", { required: true, unique: true }),
   field("status", "string", { required: true, defaultValue: "draft", choices: choices(["draft", "published"]) }),
   field("listingOrder", "integer"),
   field("seo", "json"),
+  seoField("seoTitle", "string", "SEO Title"),
+  seoField("seoDescription", "text", "SEO Description"),
+  {
+    field: "seoMigrated", type: "boolean", schema: { default_value: false },
+    meta: { hidden: true, readonly: true },
+  },
 ];
 
 const collections = [
@@ -67,7 +87,6 @@ const collections = [
       }),
       field("categoryLabel", "string", { required: true }),
       field("shortDescription", "text", { required: true }),
-      field("longDescription", "text"),
       field("longDescriptionHtml", "text", { html: true }),
       field("priceLabel", "string", { required: true }),
       field("images", "json", { required: true }),
@@ -101,6 +120,93 @@ const collections = [
 
 function query(path: string, params: Record<string, string>) {
   return path + "?" + new URLSearchParams(params);
+}
+
+type StudioFieldMeta = { group?: string | null; sort?: number | null };
+type StudioField = { field: string; meta: StudioFieldMeta | null };
+type ExistingSeo = SeoOverrides & { id: number; seoMigrated?: boolean };
+
+async function migrateProductDescriptions(
+  read: <T>(path: string) => Promise<T>,
+  update: (path: string, body: unknown) => Promise<unknown>,
+) {
+  const fields = await read<{ field: string; meta: { note?: string } | null }[]>("/fields/products");
+  const legacy = fields.find(({ field }) => field === "longDescription");
+  const migratedNote = "Dữ liệu cũ đã được chuyển sang Long Description HTML.";
+  if (!legacy || legacy.meta?.note === migratedNote) return;
+
+  const products = await read<{ id: number; longDescription: string | null; longDescriptionHtml: string | null }[]>(
+    query("/items/products", {
+      fields: "id,longDescription,longDescriptionHtml", limit: "-1",
+      "filter[longDescription][_nnull]": "true",
+    }),
+  );
+  let migrated = 0;
+  for (const product of products) {
+    if (!product.longDescription?.trim() || product.longDescriptionHtml?.trim()) continue;
+    await update("/items/products/" + product.id, {
+      longDescriptionHtml: plainDescriptionToHtml(product.longDescription),
+    });
+    migrated++;
+  }
+  await update("/fields/products/longDescription", { meta: { hidden: true, readonly: true, note: migratedNote } });
+  console.log("products: migrated detailed descriptions for " + migrated + " items");
+}
+
+async function setupSeo(
+  read: <T>(path: string) => Promise<T>,
+  update: (path: string, body: unknown) => Promise<unknown>,
+) {
+  const layouts = {
+    news: { title: "title", description: "excerpt" },
+    products: { title: "name", description: "longDescriptionHtml" },
+  };
+  for (const [collection, layout] of Object.entries(layouts)) {
+    const itemPath = "/items/" + collection;
+    const fieldPath = "/fields/" + collection;
+    const items = await read<ExistingSeo[]>(query(itemPath, {
+      fields: "id,seo,seoTitle,seoDescription,seoMigrated", limit: "-1",
+      "filter[seo][_nnull]": "true",
+    }));
+    let migrated = 0;
+    for (const item of items) {
+      if (item.seoMigrated || !item.seo) continue;
+      await update(itemPath + "/" + item.id, {
+        seoTitle: item.seoTitle ?? nonBlankSeoText(item.seo.title) ?? null,
+        seoDescription: item.seoDescription ?? nonBlankSeoText(item.seo.description) ?? null,
+        seoMigrated: true,
+      });
+      migrated++;
+    }
+    await update(fieldPath + "/seo", { meta: { hidden: true } });
+
+    const fields = (await read<StudioField[]>(fieldPath))
+      .filter((entry): entry is { field: string; meta: StudioFieldMeta } => entry.meta !== null)
+      .sort((a, b) => (a.meta.sort ?? Infinity) - (b.meta.sort ?? Infinity));
+    const pairs = [
+      { source: layout.title, target: "seoTitle" },
+      { source: layout.description, target: "seoDescription" },
+    ].map(({ source, target }) => {
+      const sourceField = fields.find(({ field }) => field === source);
+      const targetField = fields.find(({ field }) => field === target);
+      if (!sourceField || !targetField) throw new Error("Missing field in " + collection + " SEO layout");
+      return { source: sourceField, target: targetField };
+    });
+    for (const group of new Set(pairs.map(({ source }) => source.meta.group ?? null))) {
+      const ordered = fields
+        .filter((entry) => (entry.meta.group ?? null) === group && !pairs.some(({ target }) => target === entry))
+        .flatMap((entry) => {
+          const pair = pairs.find(({ source }) => source === entry);
+          return pair ? [entry, pair.target] : [entry];
+        });
+      for (const [index, entry] of ordered.entries()) {
+        const sort = index + 1;
+        if (entry.meta.sort === sort && (entry.meta.group ?? null) === group) continue;
+        await update(fieldPath + "/" + entry.field, { meta: { sort, group } });
+      }
+    }
+    console.log(collection + ": migrated SEO for " + migrated + " items");
+  }
 }
 
 async function request<T>(path: string, options: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
@@ -158,7 +264,7 @@ async function main() {
       }
     }
 
-    if (mediaOnly) continue;
+    if (skipSeed) continue;
     let inserted = 0;
     for (const entry of collection.entries) {
       const path = "/items/" + collection.name;
@@ -169,6 +275,9 @@ async function main() {
     }
     console.log(collection.name + ": imported " + inserted + " of " + collection.entries.length);
   }
+
+  await migrateProductDescriptions(read, update);
+  await setupSeo(read, update);
 
   const mediaFolder = await setupMedia({ read, create, update });
   await migrateBundledMedia({ read, create, update }, mediaFolder);
@@ -190,7 +299,7 @@ async function main() {
     ...collections.map(({ name, fields }) => ({
       collection: name,
       permissions: { status: { _eq: "published" } },
-      fields: ["id", "media", "mediaManaged", ...fields.map(({ field }) => field)],
+      fields: ["id", "media", "mediaManaged", ...fields.map(({ field }) => field).filter((field) => field !== "seoMigrated")],
     })),
     ...Object.values(mediaCollections).map(({ collection }) => ({
       collection,

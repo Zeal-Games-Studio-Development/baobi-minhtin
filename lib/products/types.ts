@@ -1,3 +1,5 @@
+import type { SeoOverrides } from "@/lib/seo";
+
 export type ProductCategory =
   | "flexible-packaging"
   | "pe-film"
@@ -23,20 +25,18 @@ export interface ProductCta {
   icon?: "paper-plane" | "phone" | "file-invoice";
 }
 
-export interface Product {
+export interface Product extends SeoOverrides {
   slug: string;
   name: string;
   category: ProductCategory;
   categoryLabel: string;
   shortDescription: string;
-  longDescription?: string;
   longDescriptionHtml?: string;
   priceLabel: string;
   images: ProductImage[];
   detailImages?: ProductImage[];
   specs: ProductSpecRow[];
   ctas: ProductCta[];
-  seo?: { title?: string; description?: string };
   featured?: boolean;
   listingOrder?: number;
   createdAt?: string;

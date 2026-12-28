@@ -7,6 +7,7 @@ import type { NewsRepository } from "./news/repository";
 import type { Product } from "./products/types";
 import type { NewsArticle } from "./news/types";
 import { mediaCollections, supportedImageTypes, type MediaParent } from "./directus-media";
+import { plainDescriptionToHtml } from "./products/description";
 
 const pageSize = 100;
 const mediaFields = "*,media.id,media.file,media.alt,media.kind,media.sort";
@@ -14,6 +15,7 @@ const fileIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 type MediaRow = { id: number; file: string | null; alt: string | null; kind: string; sort: number | null };
 type WithMedia<T> = T & { media?: MediaRow[] | null; mediaManaged?: boolean };
+type StoredProduct = WithMedia<Product> & { longDescription?: string | null };
 
 export function directusConfigured() {
   const { DIRECTUS_URL, DIRECTUS_READ_TOKEN } = process.env;
@@ -147,9 +149,11 @@ export class DirectusProductRepository implements ProductRepository {
   }
 
   async getBySlug(slug: string) {
-    const product = await readPublishedSlug<WithMedia<Product>>("products", slug);
-    if (!product) return null;
-    if (product.longDescriptionHtml) product.longDescriptionHtml = cleanContent(product.longDescriptionHtml);
+    const stored = await readPublishedSlug<StoredProduct>("products", slug);
+    if (!stored) return null;
+    const { longDescription, ...product } = stored;
+    const richDescription = product.longDescriptionHtml && cleanContent(product.longDescriptionHtml);
+    product.longDescriptionHtml = richDescription || (longDescription?.trim() ? plainDescriptionToHtml(longDescription) : undefined);
     return productWithImages(product);
   }
 

@@ -8,6 +8,8 @@ import SpecsTable from "@/components/product/SpecsTable";
 import ProductDetailImages from "@/components/product/ProductDetailImages";
 import { ProductJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
+import { getSeo } from "@/lib/seo";
+import { productDescriptionText } from "@/lib/products/description";
 
 export async function generateMetadata({
   params,
@@ -19,9 +21,11 @@ export async function generateMetadata({
   const product = await repo.getBySlug(slug);
   if (!product) return { title: "Không tìm thấy sản phẩm", robots: { index: false } };
 
-  const title = product.seo?.title ?? product.name;
-  const description =
-    product.seo?.description ?? product.longDescription ?? product.shortDescription;
+  const { title, description } = getSeo(
+    product,
+    product.name,
+    productDescriptionText(product),
+  );
   const url = `${site.url}/san-pham/${product.slug}`;
   const firstImage = product.images[0];
   const ogImageUrl = firstImage
@@ -112,7 +116,7 @@ export default async function ProductDetailPage({
                   />
                 ) : (
                   <p className="text-[1.05rem] leading-relaxed text-grayline-600">
-                    {product.longDescription ?? product.shortDescription}
+                    {product.shortDescription}
                   </p>
                 )}
               </div>
