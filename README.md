@@ -339,6 +339,8 @@ Class component tái sử dụng (trong `app/globals.css` `@layer components`):
 
 Sản phẩm và tin tức được quản lý trong Directus Studio. Website dùng token chỉ đọc và lấy các mục đã xuất bản cho trang chủ, danh sách, trang chi tiết và sitemap. Khi chạy local với cả `DIRECTUS_URL` và `DIRECTUS_READ_TOKEN` để trống, website dùng seed trong `data/`.
 
+Studio mặc định dùng tiếng Việt cho biểu mẫu **Sản phẩm**, **Tin tức** và các trường ảnh. Mỗi tài khoản có thể chọn ngôn ngữ riêng trong hồ sơ. Với Directus đang có dữ liệu, chạy `pnpm cms:init --studio-vi` để cập nhật nhãn và ngôn ngữ mặc định.
+
 Mỗi mục có một slug duy nhất trong collection. Giữ slug khi sửa nội dung để các liên kết cũ tiếp tục hoạt động.
 
 Trong Studio, mở mục tin tức hoặc sản phẩm, tìm trường **Ảnh từ thư viện** rồi thêm dòng ảnh. Chọn ảnh đã có trong File Library hoặc tải ảnh mới, chọn loại ảnh và điền mô tả thay thế. Kéo các dòng để đổi thứ tự. Với tin tức, dòng **Ảnh bìa** đầu tiên là ảnh trên danh sách và đầu bài viết, còn các dòng **Bộ ảnh** vào carousel. Với sản phẩm, ảnh đầu của **Bộ ảnh** là ảnh đại diện và **Ảnh chi tiết** hiển thị ở phần riêng.
@@ -347,7 +349,7 @@ Trong Studio, mở mục tin tức hoặc sản phẩm, tìm trường **Ảnh t
 
 ### 3.5.4. SEO & Structured Data (JSON-LD)
 
-Trong mục **Tin tức** và **Sản phẩm** của Directus, nhập **SEO Title** và **SEO Description** nếu muốn dùng nội dung riêng cho metadata hoặc bản xem trước khi chia sẻ. Hai ô nằm ngay dưới trường nội dung tương ứng. Tin tức dùng tiêu đề và đoạn tóm tắt khi để trống. Sản phẩm dùng tên và phần văn bản của **Long Description HTML**, hoặc mô tả ngắn nếu chưa nhập mô tả chi tiết. Chạy `pnpm cms:init --skip-seed` để nâng cấp CMS hiện có, chuyển SEO JSON cũ sang hai ô mới và chuyển mô tả dài dạng văn bản sang rich text.
+Trong mục **Tin tức** và **Sản phẩm** của Directus, nhập **Tiêu đề SEO** và **Mô tả SEO** nếu muốn dùng nội dung riêng cho metadata hoặc bản xem trước khi chia sẻ. Hai ô nằm ngay dưới trường nội dung tương ứng. Tin tức dùng tiêu đề và đoạn tóm tắt khi để trống. Sản phẩm dùng tên và phần văn bản của **Mô tả chi tiết**, hoặc mô tả ngắn nếu chưa nhập ô này. Chạy `pnpm cms:init --skip-seed` để nâng cấp CMS hiện có, chuyển SEO JSON cũ sang hai ô mới và chuyển mô tả dài dạng văn bản sang rich text.
 
 File `components/seo/JsonLd.tsx` export 5 component server-side (render thành `<script type="application/ld+json">`):
 

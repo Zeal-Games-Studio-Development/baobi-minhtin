@@ -5,6 +5,7 @@ import { plainDescriptionToHtml } from "@/lib/products/description";
 import { nonBlankSeoText, type SeoOverrides } from "@/lib/seo";
 import { mediaCollections, supportedImageTypes } from "@/lib/directus-media";
 import { migrateBundledMedia, setupMedia } from "./cms-media";
+import { localizeStudio } from "./cms-studio-vi";
 
 function requiredEnv(name: string) {
   const value = process.env[name];
@@ -231,7 +232,6 @@ async function request<T>(path: string, options: { method?: string; body?: unkno
 }
 
 async function main() {
-  const readerToken = requiredEnv("DIRECTUS_READ_TOKEN");
   const { access_token: adminToken } = await request<{ access_token: string }>("/auth/login", {
     method: "POST",
     body: { email: requiredEnv("DIRECTUS_ADMIN_EMAIL"), password: requiredEnv("DIRECTUS_ADMIN_PASSWORD"), mode: "json" },
@@ -241,6 +241,12 @@ async function main() {
   const create = <T>(path: string, body: unknown) => request<T>(path, { method: "POST", token: adminToken, body });
   const update = (path: string, body: unknown) => request(path, { method: "PATCH", token: adminToken, body });
 
+  if (process.argv.includes("--studio-vi")) {
+    await localizeStudio({ read, update });
+    return;
+  }
+
+  const readerToken = requiredEnv("DIRECTUS_READ_TOKEN");
   const existingCollections = await read<{ collection: string }[]>("/collections");
   for (const collection of collections) {
     if (!existingCollections.some((entry) => entry.collection === collection.name)) {
@@ -281,6 +287,7 @@ async function main() {
 
   const mediaFolder = await setupMedia({ read, create, update });
   await migrateBundledMedia({ read, create, update }, mediaFolder);
+  await localizeStudio({ read, update });
 
   const policies = await read<{ id: string; app_access: boolean; admin_access: boolean }[]>(
     query("/policies", { "filter[name][_eq]": policyName, fields: "id,app_access,admin_access", limit: "2" }),
