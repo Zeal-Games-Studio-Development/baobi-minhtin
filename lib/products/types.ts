@@ -28,7 +28,7 @@ export interface Product extends SeoOverrides {
   priceLabel: string;
   images: ProductImage[];
   detailImages?: ProductImage[];
-  specs: ProductSpecRow[];
+  specs?: ProductSpecRow[] | null;
   featured?: boolean;
   listingOrder?: number;
   createdAt?: string;

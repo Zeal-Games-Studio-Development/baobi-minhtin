@@ -246,6 +246,8 @@ Sau khi sửa, rebuild (hoặc dev server tự reload). Sitemap đọc dữ li�
 
 Nút **Yêu cầu báo giá** trên trang chi tiết dẫn đến `/lien-he`. Với CMS cũ, sau khi cập nhật web, chạy `pnpm cms:init --remove-product-ctas` để xóa trường `products.ctas` cùng bản dịch của trường trong Studio.
 
+Trường **Thông số kỹ thuật** có thể để trống hoặc nhập `[]`. Trang chi tiết chỉ hiển thị mục này khi có thông số. Lệnh `pnpm cms:init` tự cập nhật trường này thành tùy chọn trên Directus đã khởi tạo.
+
 #### Thêm/sửa bài viết tin tức (khi chưa có CMS)
 
 Sửa file `data/news.ts`. Mỗi bài là 1 object theo interface `NewsArticle` (xem `lib/news/types.ts`):
@@ -398,7 +400,7 @@ pnpm cms:init
 
 Nếu chuyển một project đang chạy production sang HTTP local, dừng connector trước bằng `docker compose stop cloudflared`. Dùng lại cùng project để giữ dữ liệu PostgreSQL và file upload.
 
-Sau khi Compose khởi động, lệnh `pnpm cms:init` đăng nhập bằng tài khoản quản trị, tạo collection và cấp quyền cho tài khoản đọc. Seed nhập 10 sản phẩm và 2 bài viết. Chạy lại sẽ bổ sung slug còn thiếu và giữ dữ liệu đã chỉnh trong Studio. Dùng trạng thái `published` để hiển thị nội dung lên web.
+Sau khi Compose khởi động, lệnh `pnpm cms:init` đăng nhập bằng tài khoản quản trị, tạo collection và cấp quyền cho tài khoản đọc. Seed nhập 10 sản phẩm và 2 bài viết. Chạy lại sẽ cập nhật cấu hình CMS, bổ sung slug còn thiếu và giữ dữ liệu đã chỉnh trong Studio. Dùng trạng thái `published` để hiển thị nội dung lên web.
 
 Stack ghim Directus 11.17.4 cho chính sách đọc theo trạng thái. Khi nâng cấp lên Directus 12, kiểm tra license có hỗ trợ custom permission rules trước khi chuyển dữ liệu. [Directus self-hosting](https://directus.com/docs/self-hosting/overview)
 

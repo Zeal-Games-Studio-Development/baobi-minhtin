@@ -88,7 +88,6 @@ const samples: Product[] = packagingStyles.map((style, index) => ({
     src: `/images/customer-products/banana-pro-demo/${style.image}`,
     alt: `Mẫu minh họa ${style.name.toLocaleLowerCase("vi-VN")} không nhãn`,
   }],
-  specs: [],
   seo: { title: style.name, description: style.description },
   featured: index < 3,
   listingOrder: index + 1,

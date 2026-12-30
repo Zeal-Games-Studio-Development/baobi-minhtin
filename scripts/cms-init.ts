@@ -92,7 +92,7 @@ const collections = [
       field("priceLabel", "string", { required: true }),
       field("images", "json", { required: true }),
       field("detailImages", "json"),
-      field("specs", "json", { required: true }),
+      field("specs", "json"),
       field("featured", "boolean", { required: true, defaultValue: false }),
       field("createdAt", "timestamp"),
     ],
@@ -278,10 +278,25 @@ async function main() {
         }, ...collection.fields],
       });
     } else {
-      const existingFields = await read<{ field: string }[]>("/fields/" + collection.name);
+      const fieldsPath = "/fields/" + collection.name;
+      const existingFields = await read<{
+        field: string;
+        schema: { is_nullable: boolean } | null;
+        meta: { required: boolean } | null;
+      }[]>(fieldsPath);
       for (const definition of collection.fields) {
         if (!existingFields.some((entry) => entry.field === definition.field)) {
-          await create("/fields/" + collection.name, definition);
+          await create(fieldsPath, definition);
+        }
+      }
+      if (collection.name === "products") {
+        const specs = existingFields.find(({ field }) => field === "specs");
+        if (specs?.schema?.is_nullable === false || specs?.meta?.required) {
+          await update(fieldsPath + "/specs", {
+            schema: { is_nullable: true },
+            meta: { required: false },
+          });
+          console.log("products: specs is now optional");
         }
       }
     }

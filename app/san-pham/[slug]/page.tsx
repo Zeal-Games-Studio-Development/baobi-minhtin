@@ -72,6 +72,7 @@ export default async function ProductDetailPage({
   const product = await repo.getBySlug(slug);
   if (!product) notFound();
   const isReference = product.category === "flexible-packaging";
+  const { specs } = product;
 
   return (
     <main className="bg-white py-20">
@@ -115,10 +116,10 @@ export default async function ProductDetailPage({
                 )}
               </div>
 
-            {product.specs.length > 0 && (
+            {Array.isArray(specs) && specs.length > 0 && (
               <section className="mt-6">
                 <h2 className="mb-3 text-lg font-bold text-navy-900">Thông số kỹ thuật</h2>
-                <SpecsTable specs={product.specs} />
+                <SpecsTable specs={specs} />
               </section>
             )}
             <div className="mt-6 flex flex-wrap gap-4">

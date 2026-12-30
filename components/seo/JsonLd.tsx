@@ -61,6 +61,7 @@ export function WebSiteJsonLd() {
 
 export function ProductJsonLd({ product }: { product: Product }) {
   const url = `${site.url}/san-pham/${product.slug}`;
+  const { specs } = product;
   const images = product.images.map((i) =>
     i.src.startsWith("http") ? i.src : `${site.url}${i.src}`,
   );
@@ -90,11 +91,13 @@ export function ProductJsonLd({ product }: { product: Product }) {
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: site.name },
     },
-    additionalProperty: product.specs.map((s) => ({
-      "@type": "PropertyValue",
-      name: s.label,
-      value: s.value,
-    })),
+    ...(Array.isArray(specs) && specs.length > 0 && {
+      additionalProperty: specs.map(({ label, value }) => ({
+        "@type": "PropertyValue",
+        name: label,
+        value,
+      })),
+    }),
   };
   return <JsonLdScript data={data} />;
 }
