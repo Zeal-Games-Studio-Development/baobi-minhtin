@@ -236,7 +236,6 @@ Sửa file `data/products.ts`. Mỗi sản phẩm là 1 object theo interface `P
   priceLabel: "Liên Hệ Báo Giá Xưởng",
   images: [{ src: "/images/xxx.png", alt: "..." }],
   specs: [{ label: "...", value: "..." }, ...],
-  ctas: [{ label: "Yêu Cầu Báo Giá", href: "/contact", variant: "primary", icon: "paper-plane" }],
   featured: true,               // true → hiện ở "Sản Phẩm Nổi Bật" home
   listingOrder: 1,              // thứ tự trên /products
   seo: { title: "...", description: "..." }
@@ -244,6 +243,8 @@ Sửa file `data/products.ts`. Mỗi sản phẩm là 1 object theo interface `P
 ```
 
 Sau khi sửa, rebuild (hoặc dev server tự reload). Sitemap đọc dữ liệu từ repository.
+
+Nút **Yêu cầu báo giá** trên trang chi tiết dẫn đến `/lien-he`. Với CMS cũ, sau khi cập nhật web, chạy `pnpm cms:init --remove-product-ctas` để xóa trường `products.ctas` cùng bản dịch của trường trong Studio.
 
 #### Thêm/sửa bài viết tin tức (khi chưa có CMS)
 

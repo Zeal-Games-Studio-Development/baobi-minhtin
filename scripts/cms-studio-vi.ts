@@ -24,7 +24,6 @@ const labels = {
       longDescriptionHtml: "Mô tả chi tiết",
       priceLabel: "Giá hiển thị",
       specs: "Thông số kỹ thuật",
-      ctas: "Nút hành động",
       featured: "Nổi bật",
       createdAt: "Ngày tạo",
     },

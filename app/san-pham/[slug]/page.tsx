@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { PaperclipIcon, Phone, FileText } from "lucide-react";
+import { PaperclipIcon } from "lucide-react";
 import { getProductRepository } from "@/lib/products";
 import ProductGallery from "@/components/product/ProductGallery";
 import SpecsTable from "@/components/product/SpecsTable";
 import ProductDetailImages from "@/components/product/ProductDetailImages";
 import { ProductJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { site } from "@/lib/site";
+import { routes, site } from "@/lib/site";
 import { getSeo } from "@/lib/seo";
 import { productDescriptionText } from "@/lib/products/description";
 
@@ -60,12 +60,6 @@ export async function generateMetadata({
       images: [ogImageUrl],
     },
   };
-}
-
-function ctaIcon(icon?: string) {
-  if (icon === "phone") return <Phone size={16} />;
-  if (icon === "file-invoice") return <FileText size={16} />;
-  return <PaperclipIcon size={16} />;
 }
 
 export default async function ProductDetailPage({
@@ -128,16 +122,9 @@ export default async function ProductDetailPage({
               </section>
             )}
             <div className="mt-6 flex flex-wrap gap-4">
-              {product.ctas.map((cta) => (
-                <Link
-                  key={cta.label}
-                  href={cta.href}
-                  className={cta.variant === "primary" ? "btn btn-primary" : "btn btn-outline"}
-                  style={{ padding: "16px 30px", fontSize: "1rem" }}
-                >
-                  {ctaIcon(cta.icon)} {cta.label}
-                </Link>
-              ))}
+              <Link href={routes.contact} className="btn btn-primary" style={{ padding: "16px 30px", fontSize: "1rem" }}>
+                <PaperclipIcon size={16} /> Yêu cầu báo giá
+              </Link>
             </div>
           </div>
         </div>

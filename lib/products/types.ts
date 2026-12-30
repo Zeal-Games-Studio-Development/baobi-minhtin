@@ -18,13 +18,6 @@ export interface ProductImage {
   alt: string;
 }
 
-export interface ProductCta {
-  label: string;
-  href: string;
-  variant: "primary" | "outline";
-  icon?: "paper-plane" | "phone" | "file-invoice";
-}
-
 export interface Product extends SeoOverrides {
   slug: string;
   name: string;
@@ -36,7 +29,6 @@ export interface Product extends SeoOverrides {
   images: ProductImage[];
   detailImages?: ProductImage[];
   specs: ProductSpecRow[];
-  ctas: ProductCta[];
   featured?: boolean;
   listingOrder?: number;
   createdAt?: string;

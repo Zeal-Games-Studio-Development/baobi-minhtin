@@ -93,7 +93,6 @@ const collections = [
       field("images", "json", { required: true }),
       field("detailImages", "json"),
       field("specs", "json", { required: true }),
-      field("ctas", "json", { required: true }),
       field("featured", "boolean", { required: true, defaultValue: false }),
       field("createdAt", "timestamp"),
     ],
@@ -240,6 +239,23 @@ async function main() {
   const read = <T>(path: string) => request<T>(path, { token: adminToken });
   const create = <T>(path: string, body: unknown) => request<T>(path, { method: "POST", token: adminToken, body });
   const update = (path: string, body: unknown) => request(path, { method: "PATCH", token: adminToken, body });
+
+  if (process.argv.includes("--remove-product-ctas")) {
+    const fieldsPath = "/fields/products";
+    const fields = await read<{ field: string }[]>(fieldsPath);
+    if (!fields.some(({ field }) => field === "ctas")) {
+      console.log("Directus products.ctas is already absent");
+      return;
+    }
+
+    await request(fieldsPath + "/ctas", { method: "DELETE", token: adminToken });
+    const remainingFields = await read<{ field: string }[]>(fieldsPath);
+    if (remainingFields.some(({ field }) => field === "ctas")) {
+      throw new Error("Directus products.ctas still exists after deletion");
+    }
+    console.log("Removed Directus products.ctas");
+    return;
+  }
 
   if (process.argv.includes("--studio-vi")) {
     await localizeStudio({ read, update });

@@ -1,5 +1,4 @@
 import type { Product } from "@/lib/products/types";
-import { site } from "@/lib/site";
 
 // One entry per construction, rather than one per color or sample brand.
 const packagingStyles = [
@@ -74,10 +73,6 @@ const film: Product = {
     { label: "Khổ màng", value: "Đến 1.800 mm, theo quy cách đặt hàng" },
     { label: "Độ dày", value: "Thống nhất theo mã hàng" },
   ],
-  ctas: [
-    { label: "Yêu cầu báo giá", href: "/lien-he", variant: "primary", icon: "paper-plane" },
-    { label: `Gọi tư vấn: ${site.hotline}`, href: site.hotlineHref, variant: "outline", icon: "phone" },
-  ],
   featured: true,
   listingOrder: 0,
 };
@@ -94,7 +89,6 @@ const samples: Product[] = packagingStyles.map((style, index) => ({
     alt: `Mẫu minh họa ${style.name.toLocaleLowerCase("vi-VN")} không nhãn`,
   }],
   specs: [],
-  ctas: [{ label: "Yêu cầu báo giá", href: "/lien-he", variant: "primary", icon: "paper-plane" }],
   seo: { title: style.name, description: style.description },
   featured: index < 3,
   listingOrder: index + 1,
